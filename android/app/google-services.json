@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "554623863203",
+    "project_id": "personalvaultforyou",
+    "storage_bucket": "personalvaultforyou.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:554623863203:android:382ef91daad9910c473216",
+        "android_client_info": {
+          "package_name": "com.example.personal_vault"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDBj0-5xxWfJ3_e_bFctg3-QrsgL21LFOY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
