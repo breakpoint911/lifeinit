@@ -7,6 +7,7 @@ abstract class AuthRepository {
     String password,
   );
   Future<firebase_auth.User?> registerWithEmailAndPassword(
+    String name,
     String email,
     String password,
   );

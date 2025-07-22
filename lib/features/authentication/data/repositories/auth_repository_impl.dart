@@ -38,6 +38,7 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<User?> registerWithEmailAndPassword(
+    String name,
     String email,
     String password,
   ) async {
@@ -45,7 +46,9 @@ class AuthRepositoryImpl implements AuthRepository {
       email,
       password,
     );
-    return _mapFirebaseUserToDomainUser(firebaseUser);
+    // After registration, we return a user object that includes the name
+    if (firebaseUser == null) return null;
+    return User(uid: firebaseUser.uid, email: firebaseUser.email, name: name);
   }
 
   @override
