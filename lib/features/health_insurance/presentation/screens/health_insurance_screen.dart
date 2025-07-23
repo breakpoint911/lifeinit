@@ -1,35 +1,21 @@
 import 'package:flutter/material.dart';
 import 'dart:ui';
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_storage/firebase_storage.dart';
 import '../../domain/entities/health_insurance_policy.dart';
-import '../../data/repositories/health_insurance_repository_impl.dart';
-import '../../data/datasources/health_insurance_remote_datasource.dart';
 import '../../domain/repositories/health_insurance_repository.dart';
 import '../widgets/glassmorphic_policy_card.dart';
 import 'add_edit_health_policy_screen.dart';
 
-class HealthInsuranceScreen extends StatefulWidget {
-  const HealthInsuranceScreen({Key? key}) : super(key: key);
+class HealthInsuranceScreen extends StatelessWidget {
+  final HealthInsuranceRepository repository;
+  const HealthInsuranceScreen({Key? key, required this.repository})
+    : super(key: key);
 
-  @override
-  _HealthInsuranceScreenState createState() => _HealthInsuranceScreenState();
-}
-
-class _HealthInsuranceScreenState extends State<HealthInsuranceScreen> {
-  late final HealthInsuranceRepository _repository;
-
-  @override
-  void initState() {
-    super.initState();
-    // In a real app, use dependency injection (Provider, get_it)
-    _repository = HealthInsuranceRepositoryImpl(
-      HealthInsuranceRemoteDataSourceImpl(
-        firestore: FirebaseFirestore.instance,
-        auth: FirebaseAuth.instance,
-        storage: FirebaseStorage.instance,
-      ),
+  void _showAddPolicyForm(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => AddPolicyForm(repository: repository),
     );
   }
 
@@ -41,7 +27,6 @@ class _HealthInsuranceScreenState extends State<HealthInsuranceScreen> {
         title: const Text('Health Insurance'),
         backgroundColor: Colors.transparent,
         elevation: 0,
-        scrolledUnderElevation: 0,
       ),
       body: Container(
         decoration: const BoxDecoration(
@@ -52,7 +37,7 @@ class _HealthInsuranceScreenState extends State<HealthInsuranceScreen> {
           ),
         ),
         child: StreamBuilder<List<HealthInsurancePolicy>>(
-          stream: _repository.getPolicies(),
+          stream: repository.getHealthPolicies(),
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
               return const Center(
@@ -75,7 +60,6 @@ class _HealthInsuranceScreenState extends State<HealthInsuranceScreen> {
                 ),
               );
             }
-
             final policies = snapshot.data!;
             return ListView.builder(
               padding: const EdgeInsets.only(
@@ -86,23 +70,14 @@ class _HealthInsuranceScreenState extends State<HealthInsuranceScreen> {
               ),
               itemCount: policies.length,
               itemBuilder: (context, index) {
-                final policy = policies[index];
-                return GlassmorphicPolicyCard(policy: policy);
+                return GlassmorphicPolicyCard(policy: policies[index]);
               },
             );
           },
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder:
-                  (_) => AddEditHealthPolicyScreen(repository: _repository),
-            ),
-          );
-        },
+        onPressed: () => _showAddPolicyForm(context),
         child: const Icon(Icons.add),
       ),
     );

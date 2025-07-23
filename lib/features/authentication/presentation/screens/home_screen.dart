@@ -3,16 +3,23 @@ import 'dart:ui';
 import '../../../profile/presentation/profile_screen.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../../../profile/domain/repositories/profile_repository.dart';
-import '../../../health_insurance/presentation/screens/health_insurance_screen.dart'; // Import the new screen
+import '../../../health_insurance/presentation/screens/health_insurance_screen.dart';
+import '../../../health_insurance/domain/repositories/health_insurance_repository.dart';
+import '../../../life_insurance/presentation/screens/life_insurance_screen.dart';
+import '../../../life_insurance/domain/repositories/life_insurance_repository.dart';
 
 class HomeScreen extends StatelessWidget {
   final AuthRepository authRepository;
   final ProfileRepository profileRepository;
+  final HealthInsuranceRepository healthInsuranceRepository;
+  final LifeInsuranceRepository lifeInsuranceRepository;
 
   const HomeScreen({
     Key? key,
     required this.authRepository,
     required this.profileRepository,
+    required this.healthInsuranceRepository,
+    required this.lifeInsuranceRepository,
   }) : super(key: key);
 
   @override
@@ -22,12 +29,13 @@ class HomeScreen extends StatelessWidget {
         name: 'Health Insurance',
         icon: Icons.favorite_border,
         color: Colors.red,
-        screen: const HealthInsuranceScreen(),
+        screen: HealthInsuranceScreen(repository: healthInsuranceRepository),
       ),
       Category(
         name: 'Life Insurance',
         icon: Icons.shield_outlined,
         color: Colors.blue,
+        screen: const LifeInsuranceScreen(),
       ),
       Category(
         name: 'Vehicle Docs',
@@ -48,6 +56,22 @@ class HomeScreen extends StatelessWidget {
         name: 'Family Group',
         icon: Icons.family_restroom_outlined,
         color: Colors.teal,
+      ),
+      Category(
+        name: 'Property',
+        icon: Icons.home_work_outlined,
+        color: Colors.brown,
+      ),
+      Category(
+        name: 'Land',
+        icon: Icons.landscape_outlined,
+        color: Colors.lightGreen,
+      ),
+      Category(name: 'Investment', icon: Icons.trending_up, color: Colors.cyan),
+      Category(
+        name: 'Important Notes',
+        icon: Icons.note_alt_outlined,
+        color: Colors.amber,
       ),
     ];
 
@@ -104,12 +128,11 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
-// Simple data model for a category
 class Category {
   final String name;
   final IconData icon;
   final Color color;
-  final Widget? screen; // Optional screen to navigate to
+  final Widget? screen;
 
   Category({
     required this.name,
@@ -119,7 +142,6 @@ class Category {
   });
 }
 
-// Reusable card widget for the dashboard with Glassmorphism
 class CategoryCard extends StatelessWidget {
   final Category category;
 
