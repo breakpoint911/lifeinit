@@ -1,18 +1,30 @@
 import 'package:flutter/material.dart';
 import 'dart:ui';
 import '../../../profile/presentation/profile_screen.dart';
+import '../../../vehicle_docs/presentation/vehicle_list_screen.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../../../profile/domain/repositories/profile_repository.dart';
 import '../../../health_insurance/presentation/screens/health_insurance_screen.dart';
 import '../../../health_insurance/domain/repositories/health_insurance_repository.dart';
 import '../../../life_insurance/presentation/screens/life_insurance_screen.dart';
 import '../../../life_insurance/domain/repositories/life_insurance_repository.dart';
+import '../../../vehicle_docs/domain/repositories/vehicle_repository.dart';
+import '../../../personal_ids/presentation/screens/personal_id_list_screen.dart';
+import '../../../personal_ids/domain/repositories/personal_id_repository.dart';
+import '../../../medical_records/presentation/screens/medical_record_list_screen.dart';
+import '../../../medical_records/domain/repositories/medical_record_repository.dart';
+import '../../../property/presentation/screens/property_list_screen.dart';
+import '../../../property/domain/repositories/property_repository.dart';
 
 class HomeScreen extends StatelessWidget {
   final AuthRepository authRepository;
   final ProfileRepository profileRepository;
   final HealthInsuranceRepository healthInsuranceRepository;
   final LifeInsuranceRepository lifeInsuranceRepository;
+  final VehicleRepository vehicleRepository;
+  final PersonalIdRepository personalIdRepository;
+  final MedicalRecordRepository medicalRecordRepository;
+  final PropertyRepository propertyRepository;
 
   const HomeScreen({
     Key? key,
@@ -20,6 +32,10 @@ class HomeScreen extends StatelessWidget {
     required this.profileRepository,
     required this.healthInsuranceRepository,
     required this.lifeInsuranceRepository,
+    required this.vehicleRepository,
+    required this.personalIdRepository,
+    required this.medicalRecordRepository,
+    required this.propertyRepository,
   }) : super(key: key);
 
   @override
@@ -35,22 +51,25 @@ class HomeScreen extends StatelessWidget {
         name: 'Life Insurance',
         icon: Icons.shield_outlined,
         color: Colors.blue,
-        screen: const LifeInsuranceScreen(),
+        screen: LifeInsuranceScreen(repository: lifeInsuranceRepository),
       ),
       Category(
         name: 'Vehicle Docs',
         icon: Icons.directions_car_outlined,
         color: Colors.orange,
+        screen: VehicleListScreen(repository: vehicleRepository),
       ),
       Category(
         name: 'Personal IDs',
         icon: Icons.badge_outlined,
         color: Colors.green,
+        screen: PersonalIdListScreen(repository: personalIdRepository),
       ),
       Category(
-        name: 'Social Media',
-        icon: Icons.group_outlined,
-        color: Colors.purple,
+        name: 'Medical Records',
+        icon: Icons.medical_services_outlined,
+        color: Colors.cyan,
+        screen: MedicalRecordListScreen(repository: medicalRecordRepository),
       ),
       Category(
         name: 'Family Group',
@@ -61,13 +80,14 @@ class HomeScreen extends StatelessWidget {
         name: 'Property',
         icon: Icons.home_work_outlined,
         color: Colors.brown,
+        screen: PropertyListScreen(repository: propertyRepository),
       ),
       Category(
         name: 'Land',
         icon: Icons.landscape_outlined,
         color: Colors.lightGreen,
       ),
-      Category(name: 'Investment', icon: Icons.trending_up, color: Colors.cyan),
+      Category(name: 'Investment', icon: Icons.trending_up, color: Colors.pink),
       Category(
         name: 'Important Notes',
         icon: Icons.note_alt_outlined,
@@ -76,10 +96,8 @@ class HomeScreen extends StatelessWidget {
     ];
 
     return Scaffold(
-      extendBodyBehindAppBar: true,
       appBar: AppBar(
         title: const Text('Dashboard'),
-        backgroundColor: Colors.white.withOpacity(0.1),
         elevation: 0,
         actions: <Widget>[
           IconButton(
@@ -101,27 +119,29 @@ class HomeScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: [Color(0xFF667EEA), Color(0xFF764BA2)],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
+      body: SafeArea(
+        child: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              colors: [Color(0xFF667EEA), Color(0xFF764BA2)],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
           ),
-        ),
-        child: GridView.builder(
-          padding: const EdgeInsets.fromLTRB(16, kToolbarHeight + 40, 16, 16),
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            crossAxisSpacing: 16.0,
-            mainAxisSpacing: 16.0,
-            childAspectRatio: 1.2,
+          child: GridView.builder(
+            padding: const EdgeInsets.all(16),
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              crossAxisSpacing: 16.0,
+              mainAxisSpacing: 16.0,
+              childAspectRatio: 1.2,
+            ),
+            itemCount: categories.length,
+            itemBuilder: (context, index) {
+              final category = categories[index];
+              return CategoryCard(category: category);
+            },
           ),
-          itemCount: categories.length,
-          itemBuilder: (context, index) {
-            final category = categories[index];
-            return CategoryCard(category: category);
-          },
         ),
       ),
     );

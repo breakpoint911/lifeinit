@@ -13,18 +13,37 @@ import 'features/authentication/domain/repositories/auth_repository.dart';
 import 'features/authentication/domain/entities/user.dart';
 
 import 'features/life_insurance/repositories/life_insurance_repository_impl.dart';
+import 'features/personal_ids/data/datasource/personal_id_remote_datasource.dart';
+import 'features/personal_ids/data/repository/personal_id_repository_impl.dart';
 import 'features/profile/data/datasources/profile_remote_datasource.dart';
 import 'features/profile/data/repositories/profile_repository_impl.dart';
 import 'features/profile/domain/repositories/profile_repository.dart';
 
-// Import for Life Insurance feature
 import 'features/life_insurance/data/datasources/life_insurance_remote_datasource.dart';
 import 'features/life_insurance/domain/repositories/life_insurance_repository.dart';
+import 'features/life_insurance/presentation/screens/life_insurance_screen.dart';
 
-// Import for Health Insurance feature
 import 'features/health_insurance/data/datasources/health_insurance_remote_datasource.dart';
 import 'features/health_insurance/data/repositories/health_insurance_repository_impl.dart';
 import 'features/health_insurance/domain/repositories/health_insurance_repository.dart';
+import 'features/health_insurance/presentation/screens/health_insurance_screen.dart';
+
+import 'features/vehicle_docs/data/datasources/vehicle_remote_datasource.dart';
+import 'features/vehicle_docs/domain/repositories/vehicle_repository.dart';
+import 'features/personal_ids/domain/repositories/personal_id_repository.dart';
+import 'features/personal_ids/presentation/screens/personal_id_list_screen.dart';
+
+import 'features/medical_records/data/datasources/medical_record_remote_datasource.dart';
+import 'features/medical_records/data/repositories/medical_record_repository_impl.dart';
+import 'features/medical_records/domain/repositories/medical_record_repository.dart';
+import 'features/medical_records/presentation/screens/medical_record_list_screen.dart';
+
+// Import for Property feature
+import 'features/property/data/datasources/property_remote_datasource.dart';
+import 'features/property/data/repositories/property_repository_impl.dart';
+import 'features/property/domain/repositories/property_repository.dart';
+import 'features/property/presentation/screens/property_list_screen.dart';
+import 'features/vehicle_docs/repositories/vehicle_repository_impl.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -43,7 +62,6 @@ void main() async {
     ProfileRemoteDataSourceImpl(firestore),
   );
 
-  // Add Health Insurance Repository
   final HealthInsuranceRepository healthInsuranceRepository =
       HealthInsuranceRepositoryImpl(
         HealthInsuranceRemoteDataSourceImpl(
@@ -53,7 +71,6 @@ void main() async {
         ),
       );
 
-  // Add Life Insurance Repository
   final LifeInsuranceRepository lifeInsuranceRepository =
       LifeInsuranceRepositoryImpl(
         LifeInsuranceRemoteDataSourceImpl(
@@ -63,13 +80,50 @@ void main() async {
         ),
       );
 
+  final VehicleRepository vehicleRepository = VehicleRepositoryImpl(
+    VehicleRemoteDataSourceImpl(
+      firestore: firestore,
+      auth: firebaseAuth,
+      storage: firebaseStorage,
+    ),
+  );
+
+  final PersonalIdRepository personalIdRepository = PersonalIdRepositoryImpl(
+    PersonalIdRemoteDataSourceImpl(
+      firestore: firestore,
+      auth: firebaseAuth,
+      storage: firebaseStorage,
+    ),
+  );
+
+  final MedicalRecordRepository medicalRecordRepository =
+      MedicalRecordRepositoryImpl(
+        MedicalRecordRemoteDataSourceImpl(
+          firestore: firestore,
+          auth: firebaseAuth,
+          storage: firebaseStorage,
+        ),
+      );
+
+  // Add Property Repository
+  final PropertyRepository propertyRepository = PropertyRepositoryImpl(
+    PropertyRemoteDataSourceImpl(
+      firestore: firestore,
+      auth: firebaseAuth,
+      storage: firebaseStorage,
+    ),
+  );
+
   runApp(
     MyApp(
       authRepository: authRepository,
       profileRepository: profileRepository,
-      healthInsuranceRepository:
-          healthInsuranceRepository, // Pass the new repository
+      healthInsuranceRepository: healthInsuranceRepository,
       lifeInsuranceRepository: lifeInsuranceRepository,
+      vehicleRepository: vehicleRepository,
+      personalIdRepository: personalIdRepository,
+      medicalRecordRepository: medicalRecordRepository,
+      propertyRepository: propertyRepository,
     ),
   );
 }
@@ -79,6 +133,10 @@ class MyApp extends StatelessWidget {
   final ProfileRepository profileRepository;
   final HealthInsuranceRepository healthInsuranceRepository;
   final LifeInsuranceRepository lifeInsuranceRepository;
+  final VehicleRepository vehicleRepository;
+  final PersonalIdRepository personalIdRepository;
+  final MedicalRecordRepository medicalRecordRepository;
+  final PropertyRepository propertyRepository;
 
   const MyApp({
     Key? key,
@@ -86,6 +144,10 @@ class MyApp extends StatelessWidget {
     required this.profileRepository,
     required this.healthInsuranceRepository,
     required this.lifeInsuranceRepository,
+    required this.vehicleRepository,
+    required this.personalIdRepository,
+    required this.medicalRecordRepository,
+    required this.propertyRepository,
   }) : super(key: key);
 
   @override
@@ -110,9 +172,12 @@ class MyApp extends StatelessWidget {
             return HomeScreen(
               authRepository: authRepository,
               profileRepository: profileRepository,
-              healthInsuranceRepository:
-                  healthInsuranceRepository, // Pass down to HomeScreen
+              healthInsuranceRepository: healthInsuranceRepository,
               lifeInsuranceRepository: lifeInsuranceRepository,
+              vehicleRepository: vehicleRepository,
+              personalIdRepository: personalIdRepository,
+              medicalRecordRepository: medicalRecordRepository,
+              propertyRepository: propertyRepository,
             );
           } else {
             return LoginScreen(

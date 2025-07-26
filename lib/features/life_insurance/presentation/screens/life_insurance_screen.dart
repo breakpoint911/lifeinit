@@ -1,35 +1,15 @@
+import 'package:personal_vault/features/life_insurance/domain/entities/life_insurance_policy.dart';
+import 'package:personal_vault/features/life_insurance/presentation/widgets/life_glassmorphic_policy_card.dart';
+import 'package:personal_vault/features/life_insurance/presentation/screens/add_edit_life_policy_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_storage/firebase_storage.dart';
-import '../../domain/entities/life_insurance_policy.dart';
-import '../../data/datasources/life_insurance_remote_datasource.dart';
+
 import '../../domain/repositories/life_insurance_repository.dart';
-import '../../repositories/life_insurance_repository_impl.dart';
-import '../widgets/life_glassmorphic_policy_card.dart';
-import 'add_edit_life_policy_screen.dart';
 
-class LifeInsuranceScreen extends StatefulWidget {
-  const LifeInsuranceScreen({Key? key}) : super(key: key);
+class LifeInsuranceScreen extends StatelessWidget {
+  final LifeInsuranceRepository repository;
 
-  @override
-  _LifeInsuranceScreenState createState() => _LifeInsuranceScreenState();
-}
-
-class _LifeInsuranceScreenState extends State<LifeInsuranceScreen> {
-  late final LifeInsuranceRepository _repository;
-
-  @override
-  void initState() {
-    super.initState();
-    _repository = LifeInsuranceRepositoryImpl(
-      LifeInsuranceRemoteDataSourceImpl(
-        firestore: FirebaseFirestore.instance,
-        auth: FirebaseAuth.instance,
-        storage: FirebaseStorage.instance,
-      ),
-    );
-  }
+  const LifeInsuranceScreen({Key? key, required this.repository})
+    : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +29,7 @@ class _LifeInsuranceScreenState extends State<LifeInsuranceScreen> {
           ),
         ),
         child: StreamBuilder<List<LifeInsurancePolicy>>(
-          stream: _repository.getPolicies(),
+          stream: repository.getPolicies(),
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
               return const Center(
@@ -93,7 +73,7 @@ class _LifeInsuranceScreenState extends State<LifeInsuranceScreen> {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (_) => AddEditLifePolicyScreen(repository: _repository),
+              builder: (_) => AddEditLifePolicyScreen(repository: repository),
             ),
           );
         },
