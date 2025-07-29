@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'dart:ui';
+import 'package:flutter/services.dart';
+import '../../../land/domain/repositories/land_repositories.dart';
+import '../../../land/presentations/screens/land_list_screen.dart';
 import '../../../profile/presentation/profile_screen.dart';
 import '../../../vehicle_docs/presentation/vehicle_list_screen.dart';
 import '../../domain/repositories/auth_repository.dart';
@@ -15,8 +18,16 @@ import '../../../medical_records/presentation/screens/medical_record_list_screen
 import '../../../medical_records/domain/repositories/medical_record_repository.dart';
 import '../../../property/presentation/screens/property_list_screen.dart';
 import '../../../property/domain/repositories/property_repository.dart';
+import '../../../emergency_contacts/presentation/screens/emergency_contact_list_screen.dart';
+import '../../../emergency_contacts/domain/repositories/emergency_contact_repository.dart';
+import '../../../important_notes/presentation/screens/important_note_list_screen.dart';
+import '../../../important_notes/domain/repositories/important_note_repository.dart';
+import '../../../dashboard/presentation/widgets/personalized_greeting.dart';
+import '../../../dashboard/presentation/widgets/upcoming_expiries_section.dart';
+import '../../../dashboard/presentation/widgets/summary_card.dart';
+import '../../../dashboard/domain/repositories/dashboard_repository.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   final AuthRepository authRepository;
   final ProfileRepository profileRepository;
   final HealthInsuranceRepository healthInsuranceRepository;
@@ -25,6 +36,10 @@ class HomeScreen extends StatelessWidget {
   final PersonalIdRepository personalIdRepository;
   final MedicalRecordRepository medicalRecordRepository;
   final PropertyRepository propertyRepository;
+  final LandRepository landRepository;
+  final EmergencyContactRepository emergencyContactRepository;
+  final ImportantNoteRepository importantNoteRepository;
+  final DashboardRepository dashboardRepository;
 
   const HomeScreen({
     Key? key,
@@ -36,7 +51,35 @@ class HomeScreen extends StatelessWidget {
     required this.personalIdRepository,
     required this.medicalRecordRepository,
     required this.propertyRepository,
+    required this.landRepository,
+    required this.emergencyContactRepository,
+    required this.importantNoteRepository,
+    required this.dashboardRepository,
   }) : super(key: key);
+
+  @override
+  _HomeScreenState createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  final ScrollController _scrollController = ScrollController();
+  double _scrollOffset = 0.0;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController.addListener(() {
+      setState(() {
+        _scrollOffset = _scrollController.offset;
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -44,104 +87,137 @@ class HomeScreen extends StatelessWidget {
       Category(
         name: 'Health Insurance',
         icon: Icons.favorite_border,
-        color: Colors.red,
-        screen: HealthInsuranceScreen(repository: healthInsuranceRepository),
+        screen: HealthInsuranceScreen(
+          repository: widget.healthInsuranceRepository,
+        ),
       ),
       Category(
         name: 'Life Insurance',
         icon: Icons.shield_outlined,
-        color: Colors.blue,
-        screen: LifeInsuranceScreen(repository: lifeInsuranceRepository),
+        screen: LifeInsuranceScreen(repository: widget.lifeInsuranceRepository),
       ),
       Category(
         name: 'Vehicle Docs',
         icon: Icons.directions_car_outlined,
-        color: Colors.orange,
-        screen: VehicleListScreen(repository: vehicleRepository),
+        screen: VehicleListScreen(repository: widget.vehicleRepository),
       ),
       Category(
         name: 'Personal IDs',
         icon: Icons.badge_outlined,
-        color: Colors.green,
-        screen: PersonalIdListScreen(repository: personalIdRepository),
+        screen: PersonalIdListScreen(repository: widget.personalIdRepository),
       ),
       Category(
         name: 'Medical Records',
         icon: Icons.medical_services_outlined,
-        color: Colors.cyan,
-        screen: MedicalRecordListScreen(repository: medicalRecordRepository),
+        screen: MedicalRecordListScreen(
+          repository: widget.medicalRecordRepository,
+        ),
       ),
       Category(
-        name: 'Family Group',
-        icon: Icons.family_restroom_outlined,
-        color: Colors.teal,
+        name: 'Emergency Contacts',
+        icon: Icons.contact_phone_outlined,
+        screen: const EmergencyContactListScreen(),
       ),
       Category(
         name: 'Property',
         icon: Icons.home_work_outlined,
-        color: Colors.brown,
-        screen: PropertyListScreen(repository: propertyRepository),
+        screen: PropertyListScreen(repository: widget.propertyRepository),
       ),
       Category(
         name: 'Land',
         icon: Icons.landscape_outlined,
-        color: Colors.lightGreen,
+        screen: LandListScreen(repository: widget.landRepository),
       ),
-      Category(name: 'Investment', icon: Icons.trending_up, color: Colors.pink),
+      Category(name: 'Investment', icon: Icons.trending_up, isUpcoming: true),
       Category(
         name: 'Important Notes',
         icon: Icons.note_alt_outlined,
-        color: Colors.amber,
+        screen: ImportantNoteListScreen(
+          repository: widget.importantNoteRepository,
+        ),
       ),
     ];
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Dashboard'),
-        elevation: 0,
-        actions: <Widget>[
-          IconButton(
-            icon: const Icon(Icons.account_circle),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder:
-                      (context) =>
-                          ProfileScreen(profileRepository: profileRepository),
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: const [Color(0xFF00C6FF), Color(0xFF0072FF)],
+            begin: Alignment(-1.0, -1.0 + (_scrollOffset * 0.001)),
+            end: Alignment(1.0, 1.0 - (_scrollOffset * 0.001)),
+          ),
+        ),
+        child: CustomScrollView(
+          controller: _scrollController,
+          slivers: [
+            SliverAppBar(
+              title: const Text(
+                'Dashboard',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
                 ),
-              );
-            },
-          ),
-          IconButton(
-            icon: const Icon(Icons.logout),
-            onPressed: () async => await authRepository.signOut(),
-          ),
-        ],
-      ),
-      body: SafeArea(
-        child: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [Color(0xFF667EEA), Color(0xFF764BA2)],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
+              ),
+              backgroundColor: Colors.white.withOpacity(0.1),
+              elevation: 0,
+              pinned: true,
+              actions: <Widget>[
+                IconButton(
+                  icon: const Icon(Icons.account_circle, color: Colors.white),
+                  onPressed:
+                      () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder:
+                              (context) => ProfileScreen(
+                                profileRepository: widget.profileRepository,
+                              ),
+                        ),
+                      ),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.logout, color: Colors.white),
+                  onPressed: () async => await widget.authRepository.signOut(),
+                ),
+              ],
             ),
-          ),
-          child: GridView.builder(
-            padding: const EdgeInsets.all(16),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              crossAxisSpacing: 16.0,
-              mainAxisSpacing: 16.0,
-              childAspectRatio: 1.2,
+            SliverPadding(
+              padding: const EdgeInsets.all(16.0),
+              sliver: SliverList(
+                delegate: SliverChildListDelegate([
+                  // Corrected: Pass the repository to the widget
+                  PersonalizedGreeting(repository: widget.profileRepository),
+                  const SizedBox(height: 24),
+                  SummaryCard(repository: widget.dashboardRepository),
+                  const SizedBox(height: 24),
+                  UpcomingExpiriesSection(
+                    repository: widget.dashboardRepository,
+                  ),
+                  const GlassmorphicSearchBar(),
+                  const SizedBox(height: 24),
+                ]),
+              ),
             ),
-            itemCount: categories.length,
-            itemBuilder: (context, index) {
-              final category = categories[index];
-              return CategoryCard(category: category);
-            },
-          ),
+            SliverPadding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+              sliver: SliverGrid.builder(
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 16.0,
+                  mainAxisSpacing: 16.0,
+                  childAspectRatio: 1.2,
+                ),
+                itemCount: categories.length,
+                itemBuilder: (context, index) {
+                  return AnimatedGridItem(
+                    index: index,
+                    child: CategoryCard(category: categories[index]),
+                  );
+                },
+              ),
+            ),
+            const SliverToBoxAdapter(child: SizedBox(height: 20)),
+          ],
         ),
       ),
     );
@@ -151,65 +227,194 @@ class HomeScreen extends StatelessWidget {
 class Category {
   final String name;
   final IconData icon;
-  final Color color;
   final Widget? screen;
+  final bool isUpcoming;
 
   Category({
     required this.name,
     required this.icon,
-    required this.color,
     this.screen,
+    this.isUpcoming = false,
   });
 }
 
-class CategoryCard extends StatelessWidget {
+class CategoryCard extends StatefulWidget {
   final Category category;
-
   const CategoryCard({Key? key, required this.category}) : super(key: key);
+
+  @override
+  _CategoryCardState createState() => _CategoryCardState();
+}
+
+class _CategoryCardState extends State<CategoryCard> {
+  bool _isPressed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedScale(
+      scale: _isPressed ? 0.95 : 1.0,
+      duration: const Duration(milliseconds: 150),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(20),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
+          child: InkWell(
+            onTapDown: (_) {
+              setState(() => _isPressed = true);
+              HapticFeedback.lightImpact();
+            },
+            onTapUp: (_) => setState(() => _isPressed = false),
+            onTapCancel: () => setState(() => _isPressed = false),
+            onTap: () {
+              if (widget.category.isUpcoming) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('This feature is coming soon!')),
+                );
+              } else if (widget.category.screen != null) {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => widget.category.screen!,
+                  ),
+                );
+              }
+            },
+            borderRadius: BorderRadius.circular(20),
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colors.white.withOpacity(0.2),
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(
+                  color: Colors.white.withOpacity(0.3),
+                  width: 1.5,
+                ),
+              ),
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(widget.category.icon, size: 40, color: Colors.white),
+                      const SizedBox(height: 10),
+                      Text(
+                        widget.category.name,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(
+                          context,
+                        ).textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (widget.category.isUpcoming)
+                    Positioned(
+                      bottom: 8,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.black.withOpacity(0.5),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: const Text(
+                          'Upcoming',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class AnimatedGridItem extends StatefulWidget {
+  final int index;
+  final Widget child;
+  const AnimatedGridItem({Key? key, required this.index, required this.child})
+    : super(key: key);
+
+  @override
+  _AnimatedGridItemState createState() => _AnimatedGridItemState();
+}
+
+class _AnimatedGridItemState extends State<AnimatedGridItem>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _fadeAnimation;
+  late Animation<Offset> _slideAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 500),
+    );
+    _fadeAnimation = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
+    _slideAnimation = Tween<Offset>(
+      begin: const Offset(0, 0.2),
+      end: Offset.zero,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
+
+    Future.delayed(Duration(milliseconds: widget.index * 100), () {
+      if (mounted) _controller.forward();
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FadeTransition(
+      opacity: _fadeAnimation,
+      child: SlideTransition(position: _slideAnimation, child: widget.child),
+    );
+  }
+}
+
+class GlassmorphicSearchBar extends StatelessWidget {
+  const GlassmorphicSearchBar({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(16),
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
-        child: InkWell(
-          onTap: () {
-            if (category.screen != null) {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => category.screen!),
-              );
-            } else {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('Tapped on ${category.name}')),
-              );
-            }
-          },
-          borderRadius: BorderRadius.circular(20),
-          child: Container(
-            decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.2),
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color: Colors.white.withOpacity(0.3),
-                width: 1.5,
-              ),
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(category.icon, size: 40, color: Colors.white),
-                const SizedBox(height: 10),
-                Text(
-                  category.name,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
-                ),
-              ],
+        child: Container(
+          decoration: BoxDecoration(
+            color: Colors.white.withOpacity(0.2),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: Colors.white.withOpacity(0.3)),
+          ),
+          child: const TextField(
+            style: TextStyle(color: Colors.white),
+            decoration: InputDecoration(
+              hintText: 'Search your vault...',
+              hintStyle: TextStyle(color: Colors.white70),
+              prefixIcon: Icon(Icons.search, color: Colors.white),
+              border: InputBorder.none,
             ),
           ),
         ),

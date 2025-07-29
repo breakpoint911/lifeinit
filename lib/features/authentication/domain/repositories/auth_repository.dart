@@ -1,15 +1,14 @@
-import '../entities/user.dart' as firebase_auth;
+import '../entities/user.dart';
 
 abstract class AuthRepository {
-  Stream<firebase_auth.User?> get user;
-  Future<firebase_auth.User?> signInWithEmailAndPassword(
-    String email,
-    String password,
-  );
-  Future<firebase_auth.User?> registerWithEmailAndPassword(
+  Stream<User?> get user;
+  Future<User?> signInWithEmailAndPassword(String email, String password);
+  Future<User?> registerWithEmailAndPassword(
     String name,
     String email,
     String password,
   );
+  Future<User?> signInWithGoogle();
+  Future<User?> signInWithApple();
   Future<void> signOut();
 }
