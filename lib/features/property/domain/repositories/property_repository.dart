@@ -10,4 +10,5 @@ abstract class PropertyRepository {
     File? taxReceiptFile,
     File? insuranceFile,
   });
+  Future<void> deleteProperty(Property property);
 }

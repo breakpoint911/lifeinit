@@ -11,4 +11,5 @@ abstract class LandRepository {
     File? surveySketchFile,
     File? ecFile,
   });
+  Future<void> deleteLand(Land land);
 }

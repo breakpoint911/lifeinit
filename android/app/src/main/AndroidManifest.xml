@@ -19,7 +19,7 @@
     </queries>
 
     <application
-        android:label="personal_vault"
+        android:label="LifeInIt"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
@@ -50,5 +50,5 @@
             android:name="flutterEmbedding"
             android:value="2" />
     </application>
-
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
 </manifest>

@@ -1,7 +1,11 @@
 import 'package:personal_vault/features/vehicle_docs/domain/entities/vehicle.dart';
 import 'package:flutter/material.dart';
 import 'package:personal_vault/features/vehicle_docs/presentation/widget/vehicle_glassmorphic_card.dart';
+import 'package:provider/provider.dart';
 
+import '../../profile/providers/user_profile_provider.dart';
+import '../../shared/presentation/widgets/deletable_card.dart';
+import '../../subscription/presentation/screens/upgrade_screen.dart';
 import '../domain/repositories/vehicle_repository.dart';
 import 'add_edit_vehicle_screen.dart';
 
@@ -10,6 +14,27 @@ class VehicleListScreen extends StatelessWidget {
 
   const VehicleListScreen({Key? key, required this.repository})
     : super(key: key);
+
+  void _handleAddVehicle(BuildContext context, List<Vehicle> currentVehicles) {
+    final userProfileProvider = Provider.of<UserProfileProvider>(
+      context,
+      listen: false,
+    );
+
+    if (!userProfileProvider.isPro && currentVehicles.length >= 2) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => const UpgradeScreen()),
+      );
+    } else {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => AddEditVehicleScreen(repository: repository),
+        ),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -62,22 +87,27 @@ class VehicleListScreen extends StatelessWidget {
               ),
               itemCount: vehicles.length,
               itemBuilder: (context, index) {
-                return VehicleGlassmorphicCard(vehicle: vehicles[index]);
+                final vehicle = vehicles[index];
+                // Use the new reusable DeletableCard widget
+                return DeletableCard(
+                  itemKey: vehicle.id,
+                  confirmationTitle: 'Delete Vehicle?',
+                  onDelete: () => repository.deleteVehicle(vehicle),
+                  child: VehicleGlassmorphicCard(vehicle: vehicle),
+                );
               },
             );
           },
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) => AddEditVehicleScreen(repository: repository),
-            ),
+      floatingActionButton: StreamBuilder<List<Vehicle>>(
+        stream: repository.getVehicles(),
+        builder: (context, snapshot) {
+          return FloatingActionButton(
+            onPressed: () => _handleAddVehicle(context, snapshot.data ?? []),
+            child: const Icon(Icons.add),
           );
         },
-        child: const Icon(Icons.add),
       ),
     );
   }

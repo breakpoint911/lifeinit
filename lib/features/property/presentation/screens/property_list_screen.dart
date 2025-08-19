@@ -2,13 +2,41 @@ import 'package:personal_vault/features/property/domain/entities/property.dart';
 import 'package:personal_vault/features/property/presentation/screens/add_edit_property_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:personal_vault/features/property/presentation/screens/property_glassmorphic_card.dart';
+import 'package:provider/provider.dart';
 import 'dart:ui';
+import '../../../profile/providers/user_profile_provider.dart';
+import '../../../shared/presentation/widgets/deletable_card.dart';
+import '../../../subscription/presentation/screens/upgrade_screen.dart';
 import '../../domain/repositories/property_repository.dart';
 
 class PropertyListScreen extends StatelessWidget {
   final PropertyRepository repository;
   const PropertyListScreen({Key? key, required this.repository})
     : super(key: key);
+
+  void _handleAddProperty(
+    BuildContext context,
+    List<Property> currentProperties,
+  ) {
+    final userProfileProvider = Provider.of<UserProfileProvider>(
+      context,
+      listen: false,
+    );
+
+    if (!userProfileProvider.isPro && currentProperties.length >= 2) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => const UpgradeScreen()),
+      );
+    } else {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => AddEditPropertyScreen(repository: repository),
+        ),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -61,22 +89,27 @@ class PropertyListScreen extends StatelessWidget {
               ),
               itemCount: properties.length,
               itemBuilder: (context, index) {
-                return PropertyGlassmorphicCard(property: properties[index]);
+                final property = properties[index];
+                // Use the new reusable DeletableCard widget
+                return DeletableCard(
+                  itemKey: property.id,
+                  confirmationTitle: 'Delete Property?',
+                  onDelete: () => repository.deleteProperty(property),
+                  child: PropertyGlassmorphicCard(property: property),
+                );
               },
             );
           },
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) => AddEditPropertyScreen(repository: repository),
-            ),
+      floatingActionButton: StreamBuilder<List<Property>>(
+        stream: repository.getProperties(),
+        builder: (context, snapshot) {
+          return FloatingActionButton(
+            onPressed: () => _handleAddProperty(context, snapshot.data ?? []),
+            child: const Icon(Icons.add),
           );
         },
-        child: const Icon(Icons.add),
       ),
     );
   }

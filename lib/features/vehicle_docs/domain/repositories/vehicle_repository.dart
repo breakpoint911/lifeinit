@@ -9,4 +9,5 @@ abstract class VehicleRepository {
     File? insuranceFile,
     File? pucFile,
   });
+  Future<void> deleteVehicle(Vehicle vehicle);
 }

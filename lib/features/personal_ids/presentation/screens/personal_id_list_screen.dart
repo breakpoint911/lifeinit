@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
+import 'package:provider/provider.dart';
+import '../../../profile/providers/user_profile_provider.dart';
+import '../../../shared/presentation/widgets/deletable_card.dart';
+import '../../../subscription/presentation/screens/upgrade_screen.dart';
 import '../../data/datasource/personal_id_remote_datasource.dart';
 import '../../data/repository/personal_id_repository_impl.dart';
 import '../../domain/entities/personal_id.dart';
@@ -9,28 +13,30 @@ import '../../domain/repositories/personal_id_repository.dart';
 import '../widgets/personal_id_glassmorphic_card.dart';
 import 'add_edit_personal_id_screen.dart';
 
-class PersonalIdListScreen extends StatefulWidget {
+class PersonalIdListScreen extends StatelessWidget {
   final PersonalIdRepository repository;
-
   const PersonalIdListScreen({Key? key, required this.repository})
     : super(key: key);
-  @override
-  _PersonalIdListScreenState createState() => _PersonalIdListScreenState();
-}
 
-class _PersonalIdListScreenState extends State<PersonalIdListScreen> {
-  late final PersonalIdRepository _repository;
-
-  @override
-  void initState() {
-    super.initState();
-    _repository = PersonalIdRepositoryImpl(
-      PersonalIdRemoteDataSourceImpl(
-        firestore: FirebaseFirestore.instance,
-        auth: FirebaseAuth.instance,
-        storage: FirebaseStorage.instance,
-      ),
+  void _handleAddPersonalId(BuildContext context, List<PersonalId> currentIds) {
+    final userProfileProvider = Provider.of<UserProfileProvider>(
+      context,
+      listen: false,
     );
+
+    if (!userProfileProvider.isPro && currentIds.length >= 2) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => const UpgradeScreen()),
+      );
+    } else {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => AddEditPersonalIdScreen(repository: repository),
+        ),
+      );
+    }
   }
 
   @override
@@ -51,7 +57,7 @@ class _PersonalIdListScreenState extends State<PersonalIdListScreen> {
           ),
         ),
         child: StreamBuilder<List<PersonalId>>(
-          stream: _repository.getPersonalIds(),
+          stream: repository.getPersonalIds(),
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
               return const Center(
@@ -84,22 +90,26 @@ class _PersonalIdListScreenState extends State<PersonalIdListScreen> {
               ),
               itemCount: ids.length,
               itemBuilder: (context, index) {
-                return PersonalIdGlassmorphicCard(personalId: ids[index]);
+                final personalId = ids[index];
+                return DeletableCard(
+                  itemKey: personalId.id,
+                  confirmationTitle: 'Delete ID?',
+                  onDelete: () => repository.deletePersonalId(personalId),
+                  child: PersonalIdGlassmorphicCard(personalId: personalId),
+                );
               },
             );
           },
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) => AddEditPersonalIdScreen(repository: _repository),
-            ),
+      floatingActionButton: StreamBuilder<List<PersonalId>>(
+        stream: repository.getPersonalIds(),
+        builder: (context, snapshot) {
+          return FloatingActionButton(
+            onPressed: () => _handleAddPersonalId(context, snapshot.data ?? []),
+            child: const Icon(Icons.add),
           );
         },
-        child: const Icon(Icons.add),
       ),
     );
   }

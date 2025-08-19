@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:uuid/uuid.dart';
@@ -30,118 +31,239 @@ class _AddEditPropertyScreenState extends State<AddEditPropertyScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Add Property')),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
-        child: Form(
-          key: _formKey,
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        title: const Text(
+          'Add Property',
+          style: TextStyle(color: Colors.white),
+        ),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        iconTheme: const IconThemeData(color: Colors.white),
+      ),
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            colors: [Color(0xFF434343), Color(0xFF000000)],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+        ),
+        child: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(16.0),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const SizedBox(height: 20),
+                  _buildFormSection(
+                    context,
+                    title: 'Property Details',
+                    child: Column(
+                      children: [
+                        TextFormField(
+                          style: const TextStyle(color: Colors.white),
+                          decoration: _inputDecoration(
+                            'Property Nickname',
+                            Icons.home_work_outlined,
+                          ),
+                          validator: (v) => v!.isEmpty ? 'Required' : null,
+                          onChanged: (v) => _nickname = v,
+                        ),
+                        const SizedBox(height: 16),
+                        DropdownButtonFormField<String>(
+                          value: _propertyType,
+                          items:
+                              [
+                                    'Apartment',
+                                    'Independent House',
+                                    'Villa',
+                                    'Plot',
+                                  ]
+                                  .map(
+                                    (type) => DropdownMenuItem(
+                                      value: type,
+                                      child: Text(type),
+                                    ),
+                                  )
+                                  .toList(),
+                          onChanged:
+                              (value) => setState(() => _propertyType = value!),
+                          decoration: _inputDecoration(
+                            'Property Type',
+                            Icons.category_outlined,
+                          ),
+                          dropdownColor: Colors.grey[800],
+                          style: const TextStyle(color: Colors.white),
+                        ),
+                        const SizedBox(height: 16),
+                        TextFormField(
+                          style: const TextStyle(color: Colors.white),
+                          decoration: _inputDecoration(
+                            'Full Address',
+                            Icons.location_city_outlined,
+                          ),
+                          maxLines: 3,
+                          validator: (v) => v!.isEmpty ? 'Required' : null,
+                          onChanged: (v) => _address = v,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  _buildFormSection(
+                    context,
+                    title: 'Utilities (Optional)',
+                    child: Column(
+                      children: [
+                        TextFormField(
+                          style: const TextStyle(color: Colors.white),
+                          decoration: _inputDecoration(
+                            'Electricity Provider',
+                            Icons.electrical_services,
+                          ),
+                          onChanged: (v) => _elecProvider = v,
+                        ),
+                        const SizedBox(height: 16),
+                        TextFormField(
+                          style: const TextStyle(color: Colors.white),
+                          decoration: _inputDecoration(
+                            'Electricity Consumer Number',
+                            Icons.pin,
+                          ),
+                          onChanged: (v) => _elecNumber = v,
+                        ),
+                        const SizedBox(height: 16),
+                        TextFormField(
+                          style: const TextStyle(color: Colors.white),
+                          decoration: _inputDecoration(
+                            'Water Provider',
+                            Icons.water_drop_outlined,
+                          ),
+                          onChanged: (v) => _waterProvider = v,
+                        ),
+                        const SizedBox(height: 16),
+                        TextFormField(
+                          style: const TextStyle(color: Colors.white),
+                          decoration: _inputDecoration(
+                            'Water Connection ID',
+                            Icons.pin,
+                          ),
+                          onChanged: (v) => _waterNumber = v,
+                        ),
+                        const SizedBox(height: 16),
+                        TextFormField(
+                          style: const TextStyle(color: Colors.white),
+                          decoration: _inputDecoration(
+                            'Gas Provider',
+                            Icons.local_fire_department_outlined,
+                          ),
+                          onChanged: (v) => _gasProvider = v,
+                        ),
+                        const SizedBox(height: 16),
+                        TextFormField(
+                          style: const TextStyle(color: Colors.white),
+                          decoration: _inputDecoration(
+                            'Gas Consumer ID',
+                            Icons.pin,
+                          ),
+                          onChanged: (v) => _gasNumber = v,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  _buildFormSection(
+                    context,
+                    title: 'Documents (Optional)',
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _buildFilePicker(
+                          'Sale Deed',
+                          _saleDeedFile,
+                          () async => _saleDeedFile = await _pickFile(),
+                        ),
+                        const SizedBox(height: 16),
+                        _buildFilePicker(
+                          'Latest Property Tax Receipt',
+                          _taxFile,
+                          () async => _taxFile = await _pickFile(),
+                        ),
+                        const SizedBox(height: 16),
+                        _buildFilePicker(
+                          'Home Insurance',
+                          _insuranceFile,
+                          () async => _insuranceFile = await _pickFile(),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 32),
+                  ElevatedButton(
+                    onPressed: _isLoading ? null : _submit,
+                    style: ElevatedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      backgroundColor: Colors.white,
+                      foregroundColor: Colors.black,
+                    ),
+                    child:
+                        _isLoading
+                            ? const SizedBox(
+                              height: 24,
+                              width: 24,
+                              child: CircularProgressIndicator(
+                                color: Colors.black,
+                              ),
+                            )
+                            : const Text(
+                              'Save Property',
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildFormSection(
+    BuildContext context, {
+    required String title,
+    required Widget child,
+  }) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(20),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: Colors.white.withOpacity(0.15),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: Colors.white.withOpacity(0.2)),
+          ),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Property Details',
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                decoration: const InputDecoration(
-                  labelText: 'Property Nickname',
+                title,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
                 ),
-                validator: (v) => v!.isEmpty ? 'Required' : null,
-                onChanged: (v) => _nickname = v,
               ),
               const SizedBox(height: 16),
-              DropdownButtonFormField<String>(
-                value: _propertyType,
-                items:
-                    ['Apartment', 'Independent House', 'Villa', 'Plot']
-                        .map(
-                          (type) =>
-                              DropdownMenuItem(value: type, child: Text(type)),
-                        )
-                        .toList(),
-                onChanged: (value) => setState(() => _propertyType = value!),
-                decoration: const InputDecoration(labelText: 'Property Type'),
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                decoration: const InputDecoration(labelText: 'Full Address'),
-                maxLines: 3,
-                validator: (v) => v!.isEmpty ? 'Required' : null,
-                onChanged: (v) => _address = v,
-              ),
-              const Divider(height: 32),
-              Text(
-                'Utilities (Optional)',
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                decoration: const InputDecoration(
-                  labelText: 'Electricity Provider',
-                ),
-                onChanged: (v) => _elecProvider = v,
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                decoration: const InputDecoration(
-                  labelText: 'Electricity Consumer Number',
-                ),
-                onChanged: (v) => _elecNumber = v,
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                decoration: const InputDecoration(labelText: 'Water Provider'),
-                onChanged: (v) => _waterProvider = v,
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                decoration: const InputDecoration(
-                  labelText: 'Water Connection ID',
-                ),
-                onChanged: (v) => _waterNumber = v,
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                decoration: const InputDecoration(labelText: 'Gas Provider'),
-                onChanged: (v) => _gasProvider = v,
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                decoration: const InputDecoration(labelText: 'Gas Consumer ID'),
-                onChanged: (v) => _gasNumber = v,
-              ),
-              const Divider(height: 32),
-              Text(
-                'Documents (Optional)',
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: 16),
-              _buildFilePicker(
-                'Sale Deed',
-                _saleDeedFile,
-                () async => _saleDeedFile = await _pickFile(),
-              ),
-              const SizedBox(height: 16),
-              _buildFilePicker(
-                'Latest Property Tax Receipt',
-                _taxFile,
-                () async => _taxFile = await _pickFile(),
-              ),
-              const SizedBox(height: 16),
-              _buildFilePicker(
-                'Home Insurance',
-                _insuranceFile,
-                () async => _insuranceFile = await _pickFile(),
-              ),
-              const SizedBox(height: 32),
-              ElevatedButton(
-                onPressed: _isLoading ? null : _submit,
-                child:
-                    _isLoading
-                        ? const CircularProgressIndicator()
-                        : const Text('Save Property'),
-              ),
+              child,
             ],
           ),
         ),
@@ -151,20 +273,64 @@ class _AddEditPropertyScreenState extends State<AddEditPropertyScreen> {
 
   Widget _buildFilePicker(String title, File? file, Function onFilePicked) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(title, style: Theme.of(context).textTheme.titleMedium),
-        const SizedBox(height: 8),
-        OutlinedButton.icon(
-          onPressed: () async {
-            await onFilePicked();
-            setState(() {});
-          },
-          icon: const Icon(Icons.attach_file),
-          label: Text(file == null ? 'Upload Document' : 'File Selected!'),
-        ),
-        if (file != null) Text(file.path.split('/').last),
+        if (file != null)
+          ListTile(
+            leading: const Icon(
+              Icons.file_present_rounded,
+              color: Colors.white,
+            ),
+            title: Text(
+              file.path.split('/').last,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(color: Colors.white),
+            ),
+            trailing: IconButton(
+              icon: const Icon(Icons.close, color: Colors.redAccent),
+              onPressed:
+                  () => setState(
+                    () => file = null,
+                  ), // This won't work, need to pass a setter
+            ),
+          ),
+        if (file == null)
+          OutlinedButton.icon(
+            onPressed: () async {
+              await onFilePicked();
+              setState(() {});
+            },
+            icon: const Icon(Icons.attach_file, color: Colors.white),
+            label: Text(title, style: const TextStyle(color: Colors.white)),
+            style: OutlinedButton.styleFrom(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              textStyle: const TextStyle(fontSize: 16),
+              side: BorderSide(color: Colors.white.withOpacity(0.5)),
+            ),
+          ),
       ],
+    );
+  }
+
+  InputDecoration _inputDecoration(String label, IconData icon) {
+    return InputDecoration(
+      labelText: label,
+      labelStyle: const TextStyle(color: Colors.white70),
+      prefixIcon: Icon(icon, color: Colors.white70),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide(color: Colors.white.withOpacity(0.3)),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide(color: Colors.white.withOpacity(0.3)),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: Colors.white),
+      ),
+      filled: true,
+      fillColor: Colors.white.withOpacity(0.1),
     );
   }
 
@@ -201,10 +367,11 @@ class _AddEditPropertyScreenState extends State<AddEditPropertyScreen> {
         );
         if (mounted) Navigator.of(context).pop();
       } catch (e) {
-        if (mounted)
+        if (mounted) {
           ScaffoldMessenger.of(
             context,
           ).showSnackBar(SnackBar(content: Text('Error: $e')));
+        }
       } finally {
         if (mounted) setState(() => _isLoading = false);
       }

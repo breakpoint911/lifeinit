@@ -2,7 +2,11 @@ import 'package:personal_vault/features/life_insurance/domain/entities/life_insu
 import 'package:personal_vault/features/life_insurance/presentation/widgets/life_glassmorphic_policy_card.dart';
 import 'package:personal_vault/features/life_insurance/presentation/screens/add_edit_life_policy_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../../../profile/providers/user_profile_provider.dart';
+import '../../../shared/presentation/widgets/deletable_card.dart';
+import '../../../subscription/presentation/screens/upgrade_screen.dart';
 import '../../domain/repositories/life_insurance_repository.dart';
 
 class LifeInsuranceScreen extends StatelessWidget {
@@ -10,6 +14,34 @@ class LifeInsuranceScreen extends StatelessWidget {
 
   const LifeInsuranceScreen({Key? key, required this.repository})
     : super(key: key);
+
+  void _handleAddPolicy(
+    BuildContext context,
+    List<LifeInsurancePolicy> currentPolicies,
+  ) {
+    // 1. Get the UserProfileProvider
+    final userProfileProvider = Provider.of<UserProfileProvider>(
+      context,
+      listen: false,
+    );
+
+    // 2. Check the subscription status and item count
+    if (!userProfileProvider.isPro && currentPolicies.length >= 2) {
+      // If user is on free plan and has 2 or more items, show upgrade screen
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => const UpgradeScreen()),
+      );
+    } else {
+      // Otherwise, allow them to add a new item
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => AddEditLifePolicyScreen(repository: repository),
+        ),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -62,22 +94,31 @@ class LifeInsuranceScreen extends StatelessWidget {
               ),
               itemCount: policies.length,
               itemBuilder: (context, index) {
-                return LifeGlassmorphicPolicyCard(policy: policies[index]);
+                final policy = policies[index];
+                // Use the new reusable DeletableCard widget
+                return DeletableCard(
+                  itemKey: policy.id,
+                  confirmationTitle: 'Delete Policy?',
+                  onDelete:
+                      () => repository.deletePolicy(
+                        policy.id,
+                        policy.documentUrl,
+                      ),
+                  child: LifeGlassmorphicPolicyCard(policy: policy),
+                );
               },
             );
           },
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) => AddEditLifePolicyScreen(repository: repository),
-            ),
+      floatingActionButton: StreamBuilder<List<LifeInsurancePolicy>>(
+        stream: repository.getPolicies(),
+        builder: (context, snapshot) {
+          return FloatingActionButton(
+            onPressed: () => _handleAddPolicy(context, snapshot.data ?? []),
+            child: const Icon(Icons.add),
           );
         },
-        child: const Icon(Icons.add),
       ),
     );
   }

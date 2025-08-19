@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../../../profile/providers/user_profile_provider.dart';
+import '../../../shared/presentation/widgets/deletable_card.dart';
+import '../../../subscription/presentation/screens/upgrade_screen.dart';
 import '../../domain/entities/medical_report.dart';
 import '../../domain/repositories/medical_record_repository.dart';
 import 'add_edit_medical_record_screen.dart';
@@ -9,6 +13,30 @@ class MedicalRecordListScreen extends StatelessWidget {
   final MedicalRecordRepository repository;
   const MedicalRecordListScreen({Key? key, required this.repository})
     : super(key: key);
+
+  void _handleAddMedicalRecord(
+    BuildContext context,
+    List<MedicalRecord> currentRecords,
+  ) {
+    final userProfileProvider = Provider.of<UserProfileProvider>(
+      context,
+      listen: false,
+    );
+
+    if (!userProfileProvider.isPro && currentRecords.length >= 2) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => const UpgradeScreen()),
+      );
+    } else {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => AddEditMedicalRecordScreen(repository: repository),
+        ),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -61,23 +89,28 @@ class MedicalRecordListScreen extends StatelessWidget {
               ),
               itemCount: records.length,
               itemBuilder: (context, index) {
-                return MedicalRecordGlassmorphicCard(record: records[index]);
+                final record = records[index];
+                // Use the new reusable DeletableCard widget
+                return DeletableCard(
+                  itemKey: record.id,
+                  confirmationTitle: 'Delete Medical Record?',
+                  onDelete: () => repository.deleteMedicalRecord(record),
+                  child: MedicalRecordGlassmorphicCard(record: record),
+                );
               },
             );
           },
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder:
-                  (_) => AddEditMedicalRecordScreen(repository: repository),
-            ),
+      floatingActionButton: StreamBuilder<List<MedicalRecord>>(
+        stream: repository.getMedicalRecords(),
+        builder: (context, snapshot) {
+          return FloatingActionButton(
+            onPressed:
+                () => _handleAddMedicalRecord(context, snapshot.data ?? []),
+            child: const Icon(Icons.add),
           );
         },
-        child: const Icon(Icons.add),
       ),
     );
   }
