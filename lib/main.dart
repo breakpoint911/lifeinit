@@ -4,7 +4,11 @@ import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:google_fonts/google_fonts.dart';
+<<<<<<< HEAD
 import 'package:provider/provider.dart';
+=======
+import 'package:flutter/services.dart';
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
 
 // Authentication
 import 'features/authentication/presentation/screens/home_screen.dart';
@@ -14,10 +18,13 @@ import 'features/authentication/data/datasources/auth_remote_datasource.dart';
 import 'features/authentication/domain/repositories/auth_repository.dart';
 import 'features/authentication/domain/entities/user.dart';
 
+<<<<<<< HEAD
 // Profile
 import 'features/debt/data/datasources/debt_remote_datasource.dart';
 import 'features/debt/data/repositories/debt_repository_impl.dart';
 import 'features/debt/domain/repositories/debt_repository.dart';
+=======
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
 import 'features/land/domain/repositories/land_repositories.dart';
 import 'features/life_insurance/repositories/life_insurance_repository_impl.dart';
 import 'features/notification/services/notification_service.dart';
@@ -48,6 +55,10 @@ import 'features/shared_data/data/repositories/shared_data_repository_impl.dart'
 import 'features/shared_data/domain/repositories/shared_data_repository.dart';
 import 'features/vehicle_docs/data/datasources/vehicle_remote_datasource.dart';
 import 'features/vehicle_docs/domain/repositories/vehicle_repository.dart';
+<<<<<<< HEAD
+=======
+import 'features/personal_ids/domain/repositories/personal_id_repository.dart';
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
 
 // Personal IDs
 import 'features/personal_ids/domain/repositories/personal_id_repository.dart';
@@ -57,25 +68,39 @@ import 'features/medical_records/data/datasources/medical_record_remote_datasour
 import 'features/medical_records/data/repositories/medical_record_repository_impl.dart';
 import 'features/medical_records/domain/repositories/medical_record_repository.dart';
 
+<<<<<<< HEAD
 // Property
+=======
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
 import 'features/property/data/datasources/property_remote_datasource.dart';
 import 'features/property/data/repositories/property_repository_impl.dart';
 import 'features/property/domain/repositories/property_repository.dart';
 
+<<<<<<< HEAD
 // Land
 import 'features/land/data/datasources/land_remote_datasource.dart';
 import 'features/land/data/repositories/land_repository_impl.dart';
 
 // Emergency Contacts
+=======
+import 'features/land/data/datasources/land_remote_datasource.dart';
+import 'features/land/data/repositories/land_repository_impl.dart';
+
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
 import 'features/emergency_contacts/data/datasources/emergency_contact_remote_datasource.dart';
 import 'features/emergency_contacts/data/repositories/emergency_contact_repository_impl.dart';
 import 'features/emergency_contacts/domain/repositories/emergency_contact_repository.dart';
 
+<<<<<<< HEAD
 // Important Notes
+=======
+// Import for Important Notes feature
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
 import 'features/important_notes/data/datasources/important_note_remote_datasource.dart';
 import 'features/important_notes/data/repositories/important_note_repository_impl.dart';
 import 'features/important_notes/domain/repositories/important_note_repository.dart';
 
+<<<<<<< HEAD
 // Dashboard
 import 'features/dashboard/data/datasources/dashboard_remote_datasource.dart';
 import 'features/dashboard/data/repositories/dashboard_repository_impl.dart';
@@ -90,6 +115,11 @@ import 'features/family_group/domain/repositories/family_repository.dart';
 import 'features/security/services/security_preference_service.dart';
 
 // Debts
+=======
+import 'features/dashboard/data/datasources/dashboard_remote_datasource.dart';
+import 'features/dashboard/data/repositories/dashboard_repository_impl.dart';
+import 'features/dashboard/domain/repositories/dashboard_repository.dart';
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
 import 'features/vehicle_docs/repositories/vehicle_repository_impl.dart';
 
 void main() async {
@@ -129,8 +159,23 @@ void main() async {
     ),
     deletionService: deletionService,
   );
+<<<<<<< HEAD
   final vehicleRepository = VehicleRepositoryImpl(
     remoteDataSource: VehicleRemoteDataSourceImpl(
+=======
+
+  final MedicalRecordRepository medicalRecordRepository =
+      MedicalRecordRepositoryImpl(
+        MedicalRecordRemoteDataSourceImpl(
+          firestore: firestore,
+          auth: firebaseAuth,
+          storage: firebaseStorage,
+        ),
+      );
+
+  final PropertyRepository propertyRepository = PropertyRepositoryImpl(
+    PropertyRemoteDataSourceImpl(
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
       firestore: firestore,
       auth: firebaseAuth,
       storage: firebaseStorage,
@@ -204,7 +249,36 @@ void main() async {
     ),
   );
 
+  final LandRepository landRepository = LandRepositoryImpl(
+    LandRemoteDataSourceImpl(
+      firestore: firestore,
+      auth: firebaseAuth,
+      storage: firebaseStorage,
+    ),
+  );
+
+  final EmergencyContactRepository emergencyContactRepository =
+      EmergencyContactRepositoryImpl(
+        EmergencyContactRemoteDataSourceImpl(
+          firestore: firestore,
+          auth: firebaseAuth,
+        ),
+      );
+
+  final ImportantNoteRepository importantNoteRepository =
+      ImportantNoteRepositoryImpl(
+        ImportantNoteRemoteDataSourceImpl(
+          firestore: firestore,
+          auth: firebaseAuth,
+        ),
+      );
+
+  final DashboardRepository dashboardRepository = DashboardRepositoryImpl(
+    DashboardRemoteDataSourceImpl(firestore: firestore, auth: firebaseAuth),
+  );
+
   runApp(
+<<<<<<< HEAD
     ChangeNotifierProvider(
       create: (_) => UserProfileProvider(profileRepository),
       child: MyApp(
@@ -224,6 +298,21 @@ void main() async {
         debtRepository: debtRepository,
         sharedDataRepository: sharedDataRepository,
       ),
+=======
+    MyApp(
+      authRepository: authRepository,
+      profileRepository: profileRepository,
+      healthInsuranceRepository: healthInsuranceRepository,
+      lifeInsuranceRepository: lifeInsuranceRepository,
+      vehicleRepository: vehicleRepository,
+      personalIdRepository: personalIdRepository,
+      medicalRecordRepository: medicalRecordRepository,
+      propertyRepository: propertyRepository,
+      landRepository: landRepository,
+      emergencyContactRepository: emergencyContactRepository,
+      importantNoteRepository: importantNoteRepository,
+      dashboardRepository: dashboardRepository,
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
     ),
   );
 }
@@ -241,9 +330,12 @@ class MyApp extends StatelessWidget {
   final EmergencyContactRepository emergencyContactRepository;
   final ImportantNoteRepository importantNoteRepository;
   final DashboardRepository dashboardRepository;
+<<<<<<< HEAD
   final FamilyRepository familyRepository;
   final DebtRepository debtRepository;
   final SharedDataRepository sharedDataRepository;
+=======
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
 
   const MyApp({
     Key? key,
@@ -259,9 +351,12 @@ class MyApp extends StatelessWidget {
     required this.emergencyContactRepository,
     required this.importantNoteRepository,
     required this.dashboardRepository,
+<<<<<<< HEAD
     required this.familyRepository,
     required this.debtRepository,
     required this.sharedDataRepository,
+=======
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
   }) : super(key: key);
 
   @override
@@ -274,6 +369,7 @@ class MyApp extends StatelessWidget {
         scaffoldBackgroundColor: Colors.grey[50],
         textTheme: GoogleFonts.poppinsTextTheme(Theme.of(context).textTheme),
       ),
+<<<<<<< HEAD
       home: AuthWrapper(
         authRepository: authRepository,
         profileRepository: profileRepository,
@@ -290,6 +386,37 @@ class MyApp extends StatelessWidget {
         familyRepository: familyRepository,
         debtRepository: debtRepository,
         sharedDataRepository: sharedDataRepository,
+=======
+      home: StreamBuilder<User?>(
+        stream: authRepository.user,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Scaffold(
+              body: Center(child: CircularProgressIndicator()),
+            );
+          } else if (snapshot.hasData) {
+            return HomeScreen(
+              authRepository: authRepository,
+              profileRepository: profileRepository,
+              healthInsuranceRepository: healthInsuranceRepository,
+              lifeInsuranceRepository: lifeInsuranceRepository,
+              vehicleRepository: vehicleRepository,
+              personalIdRepository: personalIdRepository,
+              medicalRecordRepository: medicalRecordRepository,
+              propertyRepository: propertyRepository,
+              landRepository: landRepository,
+              emergencyContactRepository: emergencyContactRepository,
+              importantNoteRepository: importantNoteRepository,
+              dashboardRepository: dashboardRepository,
+            );
+          } else {
+            return LoginScreen(
+              authRepository: authRepository,
+              profileRepository: profileRepository,
+            );
+          }
+        },
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
       ),
     );
   }

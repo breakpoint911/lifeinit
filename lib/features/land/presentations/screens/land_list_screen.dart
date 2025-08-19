@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
+<<<<<<< HEAD
 import 'package:provider/provider.dart';
 import '../../../profile/providers/user_profile_provider.dart';
 import '../../../shared/presentation/widgets/deletable_card.dart';
 import '../../../subscription/presentation/screens/upgrade_screen.dart';
+=======
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
 import '../../domain/entities/land.dart';
 import '../../domain/repositories/land_repositories.dart';
 import 'add_edit_land_screen.dart';
 import 'land_glassomorphic_card.dart';
 
+<<<<<<< HEAD
 class LandListScreen extends StatelessWidget {
   final LandRepository repository;
 
@@ -34,6 +38,17 @@ class LandListScreen extends StatelessWidget {
     }
   }
 
+=======
+class LandListScreen extends StatefulWidget {
+  final LandRepository repository;
+  const LandListScreen({Key? key, required this.repository}) : super(key: key);
+
+  @override
+  _LandListScreenState createState() => _LandListScreenState();
+}
+
+class _LandListScreenState extends State<LandListScreen> {
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -52,7 +67,11 @@ class LandListScreen extends StatelessWidget {
           ),
         ),
         child: StreamBuilder<List<Land>>(
+<<<<<<< HEAD
           stream: repository.getLands(),
+=======
+          stream: widget.repository.getLands(),
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
               return const Center(
@@ -67,8 +86,12 @@ class LandListScreen extends StatelessWidget {
                 ),
               );
             }
+<<<<<<< HEAD
             final lands = snapshot.data ?? [];
             if (lands.isEmpty) {
+=======
+            if (!snapshot.hasData || snapshot.data!.isEmpty) {
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
               return const Center(
                 child: Text(
                   'No land details found. Add some!',
@@ -76,6 +99,10 @@ class LandListScreen extends StatelessWidget {
                 ),
               );
             }
+<<<<<<< HEAD
+=======
+            final lands = snapshot.data!;
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
             return ListView.builder(
               padding: const EdgeInsets.only(
                 top: 120,
@@ -85,17 +112,22 @@ class LandListScreen extends StatelessWidget {
               ),
               itemCount: lands.length,
               itemBuilder: (context, index) {
+<<<<<<< HEAD
                 final land = lands[index];
                 return DeletableCard(
                   itemKey: land.id,
                   onDelete: () => repository.deleteLand(land),
                   child: LandGlassmorphicCard(land: land),
                 );
+=======
+                return LandGlassmorphicCard(land: lands[index]);
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
               },
             );
           },
         ),
       ),
+<<<<<<< HEAD
       floatingActionButton: StreamBuilder<List<Land>>(
         stream: repository.getLands(),
         builder: (context, snapshot) {
@@ -104,6 +136,18 @@ class LandListScreen extends StatelessWidget {
             child: const Icon(Icons.add),
           );
         },
+=======
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => AddEditLandScreen(repository: widget.repository),
+            ),
+          );
+        },
+        child: const Icon(Icons.add),
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
       ),
     );
   }

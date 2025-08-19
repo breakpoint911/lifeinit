@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:personal_vault/features/important_notes/presentation/screens/widget/note_card.dart';
+<<<<<<< HEAD
 import '../../../shared/presentation/widgets/deletable_card.dart';
+=======
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
 import '../../domain/entities/important_notes.dart';
 import '../../domain/repositories/important_note_repository.dart';
 import 'add_edit_important_note_screen.dart';
@@ -34,6 +37,7 @@ class ImportantNoteListScreen extends StatelessWidget {
             itemCount: notes.length,
             itemBuilder: (context, index) {
               final note = notes[index];
+<<<<<<< HEAD
               // Use the new reusable DeletableCard widget
               return DeletableCard(
                 itemKey: note.id,
@@ -56,6 +60,25 @@ class ImportantNoteListScreen extends StatelessWidget {
                     );
                   },
                 ),
+=======
+              return NoteCard(
+                note: note,
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder:
+                          (_) => AddEditImportantNoteScreen(
+                            repository: repository,
+                            note: note,
+                          ),
+                    ),
+                  );
+                },
+                onDelete: () async {
+                  await repository.deleteNote(note.id);
+                },
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
               );
             },
           );

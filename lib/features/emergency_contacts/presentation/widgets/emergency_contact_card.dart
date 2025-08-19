@@ -5,8 +5,17 @@ import '../../domain/entities/emergency_contact.dart';
 
 class EmergencyContactCard extends StatelessWidget {
   final EmergencyContact contact;
+<<<<<<< HEAD
   const EmergencyContactCard({Key? key, required this.contact})
     : super(key: key);
+=======
+  final VoidCallback onDelete;
+  const EmergencyContactCard({
+    Key? key,
+    required this.contact,
+    required this.onDelete,
+  }) : super(key: key);
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +37,7 @@ class EmergencyContactCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+<<<<<<< HEAD
               Text(
                 contact.name,
                 style: const TextStyle(
@@ -35,6 +45,29 @@ class EmergencyContactCard extends StatelessWidget {
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
                 ),
+=======
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      contact.name,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 22,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    icon: const Icon(
+                      Icons.delete_outline,
+                      color: Colors.white70,
+                    ),
+                    onPressed: onDelete,
+                    tooltip: 'Delete Contact',
+                  ),
+                ],
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
               ),
               const SizedBox(height: 4),
               Chip(

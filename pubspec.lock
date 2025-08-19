@@ -302,6 +302,7 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.1.9+2"
+<<<<<<< HEAD
   flutter_keyboard_visibility:
     dependency: transitive
     description:
@@ -358,6 +359,8 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.13.1"
+=======
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
   flutter_lints:
     dependency: "direct dev"
     description:
@@ -448,6 +451,33 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "6.2.1"
+<<<<<<< HEAD
+=======
+  google_identity_services_web:
+    dependency: transitive
+    description:
+      name: google_identity_services_web
+      sha256: "5d187c46dc59e02646e10fe82665fc3884a9b71bc1c90c2b8b749316d33ee454"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.3.3+1"
+  google_sign_in:
+    dependency: "direct main"
+    description:
+      name: google_sign_in
+      sha256: d0a2c3bcb06e607bb11e4daca48bd4b6120f0bbc4015ccebbe757d24ea60ed2a
+      url: "https://pub.dev"
+    source: hosted
+    version: "6.3.0"
+  google_sign_in_android:
+    dependency: transitive
+    description:
+      name: google_sign_in_android
+      sha256: d5e23c56a4b84b6427552f1cf3f98f716db3b1d1a647f16b96dbb5b93afa2805
+      url: "https://pub.dev"
+    source: hosted
+    version: "6.2.1"
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
   google_sign_in_ios:
     dependency: transitive
     description:
@@ -856,6 +886,7 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.1.8"
+<<<<<<< HEAD
   posix:
     dependency: transitive
     description:
@@ -872,6 +903,8 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "6.1.5"
+=======
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
   rxdart:
     dependency: "direct main"
     description:
@@ -896,6 +929,7 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.0.0"
+<<<<<<< HEAD
   shared_preferences:
     dependency: "direct main"
     description:
@@ -952,6 +986,8 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.4.1"
+=======
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
   sign_in_with_apple:
     dependency: "direct main"
     description:

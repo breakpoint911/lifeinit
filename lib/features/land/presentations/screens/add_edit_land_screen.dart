@@ -1,5 +1,8 @@
 import 'dart:io';
+<<<<<<< HEAD
 import 'dart:ui';
+=======
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
 import '../../domain/entities/land.dart';
 import 'package:flutter/material.dart';
 import 'package:file_picker/file_picker.dart';
@@ -28,6 +31,7 @@ class _AddEditLandScreenState extends State<AddEditLandScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+<<<<<<< HEAD
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         title: const Text(
@@ -265,6 +269,124 @@ class _AddEditLandScreenState extends State<AddEditLandScreen> {
               ),
               const SizedBox(height: 16),
               child,
+=======
+      appBar: AppBar(title: const Text('Add Land Details')),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16.0),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                'Land Details',
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 16),
+              TextFormField(
+                decoration: const InputDecoration(labelText: 'Land Nickname'),
+                validator: (v) => v!.isEmpty ? 'Required' : null,
+                onChanged: (v) => _nickname = v,
+              ),
+              const SizedBox(height: 16),
+              TextFormField(
+                decoration: const InputDecoration(
+                  labelText: 'Survey / Plot Number',
+                ),
+                validator: (v) => v!.isEmpty ? 'Required' : null,
+                onChanged: (v) => _surveyNumber = v,
+              ),
+              const SizedBox(height: 16),
+              TextFormField(
+                decoration: const InputDecoration(
+                  labelText: 'Location (Village, Taluk)',
+                ),
+                validator: (v) => v!.isEmpty ? 'Required' : null,
+                onChanged: (v) => _location = v,
+              ),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  Expanded(
+                    child: TextFormField(
+                      decoration: const InputDecoration(
+                        labelText: 'Total Area',
+                      ),
+                      keyboardType: TextInputType.number,
+                      validator: (v) => v!.isEmpty ? 'Required' : null,
+                      onChanged: (v) => _totalArea = double.tryParse(v),
+                    ),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: DropdownButtonFormField<String>(
+                      value: _areaUnit,
+                      items:
+                          ['Acres', 'Cents', 'Square Feet', 'Hectares']
+                              .map(
+                                (unit) => DropdownMenuItem(
+                                  value: unit,
+                                  child: Text(unit),
+                                ),
+                              )
+                              .toList(),
+                      onChanged: (value) => setState(() => _areaUnit = value!),
+                      decoration: const InputDecoration(labelText: 'Unit'),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              DropdownButtonFormField<String>(
+                value: _zoningType,
+                items:
+                    ['Agricultural', 'Residential', 'Commercial', 'Industrial']
+                        .map(
+                          (type) =>
+                              DropdownMenuItem(value: type, child: Text(type)),
+                        )
+                        .toList(),
+                onChanged: (value) => setState(() => _zoningType = value!),
+                decoration: const InputDecoration(labelText: 'Zoning Type'),
+              ),
+              const Divider(height: 32),
+              Text(
+                'Documents (Optional)',
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 16),
+              _buildFilePicker(
+                'Sale Deed',
+                _saleDeedFile,
+                () async => _saleDeedFile = await _pickFile(),
+              ),
+              const SizedBox(height: 16),
+              _buildFilePicker(
+                'Latest Land Tax Receipt',
+                _taxFile,
+                () async => _taxFile = await _pickFile(),
+              ),
+              const SizedBox(height: 16),
+              _buildFilePicker(
+                'Survey Sketch / Map',
+                _sketchFile,
+                () async => _sketchFile = await _pickFile(),
+              ),
+              const SizedBox(height: 16),
+              _buildFilePicker(
+                'Encumbrance Certificate (EC)',
+                _ecFile,
+                () async => _ecFile = await _pickFile(),
+              ),
+              const SizedBox(height: 32),
+              ElevatedButton(
+                onPressed: _isLoading ? null : _submit,
+                child:
+                    _isLoading
+                        ? const CircularProgressIndicator()
+                        : const Text('Save Land Details'),
+              ),
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
             ],
           ),
         ),
@@ -272,6 +394,7 @@ class _AddEditLandScreenState extends State<AddEditLandScreen> {
     );
   }
 
+<<<<<<< HEAD
   Widget _buildFilePicker(
     String title,
     File? file,
@@ -310,10 +433,28 @@ class _AddEditLandScreenState extends State<AddEditLandScreen> {
               side: BorderSide(color: Colors.white.withOpacity(0.5)),
             ),
           ),
+=======
+  Widget _buildFilePicker(String title, File? file, Function onFilePicked) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(title, style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          onPressed: () async {
+            await onFilePicked();
+            setState(() {});
+          },
+          icon: const Icon(Icons.attach_file),
+          label: Text(file == null ? 'Upload Document' : 'File Selected!'),
+        ),
+        if (file != null) Text(file.path.split('/').last),
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
       ],
     );
   }
 
+<<<<<<< HEAD
   InputDecoration _inputDecoration(String label, IconData icon) {
     return InputDecoration(
       labelText: label,
@@ -336,6 +477,8 @@ class _AddEditLandScreenState extends State<AddEditLandScreen> {
     );
   }
 
+=======
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
   Future<File?> _pickFile() async {
     final result = await FilePicker.platform.pickFiles(
       type: FileType.custom,
@@ -367,11 +510,18 @@ class _AddEditLandScreenState extends State<AddEditLandScreen> {
         );
         if (mounted) Navigator.of(context).pop();
       } catch (e) {
+<<<<<<< HEAD
         if (mounted) {
           ScaffoldMessenger.of(
             context,
           ).showSnackBar(SnackBar(content: Text('Error: $e')));
         }
+=======
+        if (mounted)
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text('Error: $e')));
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
       } finally {
         if (mounted) setState(() => _isLoading = false);
       }

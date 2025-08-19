@@ -1,5 +1,8 @@
 import 'dart:io';
+<<<<<<< HEAD
 import '../../../shared/services/deletion_service.dart';
+=======
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
 import '../../domain/entities/land.dart';
 import '../../domain/repositories/land_repositories.dart';
 import '../datasources/land_remote_datasource.dart';
@@ -7,12 +10,17 @@ import '../models/land_model.dart';
 
 class LandRepositoryImpl implements LandRepository {
   final LandRemoteDataSource remoteDataSource;
+<<<<<<< HEAD
   final DeletionService deletionService; // Add the service as a dependency
 
   LandRepositoryImpl({
     required this.remoteDataSource,
     required this.deletionService, // Require it in the constructor
   });
+=======
+
+  LandRepositoryImpl(this.remoteDataSource);
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
 
   @override
   Stream<List<Land>> getLands() => remoteDataSource.getLands();
@@ -42,6 +50,7 @@ class LandRepositoryImpl implements LandRepository {
       ecFile: ecFile,
     );
   }
+<<<<<<< HEAD
 
   @override
   Future<void> deleteLand(Land land) {
@@ -58,4 +67,6 @@ class LandRepositoryImpl implements LandRepository {
       ],
     );
   }
+=======
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
 }

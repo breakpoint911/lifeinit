@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+<<<<<<< HEAD
 import 'package:flutter_contacts/flutter_contacts.dart'; // Use the new package
 import 'package:permission_handler/permission_handler.dart';
 import 'package:uuid/uuid.dart';
@@ -11,6 +12,21 @@ class EmergencyContactListScreen extends StatefulWidget {
   final EmergencyContactRepository repository;
   const EmergencyContactListScreen({Key? key, required this.repository})
     : super(key: key);
+=======
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter_contacts/flutter_contacts.dart'; // Updated package
+import 'package:permission_handler/permission_handler.dart';
+import 'package:uuid/uuid.dart';
+import '../../domain/entities/emergency_contact.dart';
+import '../../data/repositories/emergency_contact_repository_impl.dart';
+import '../../data/datasources/emergency_contact_remote_datasource.dart';
+import '../../domain/repositories/emergency_contact_repository.dart';
+import '../widgets/emergency_contact_card.dart';
+
+class EmergencyContactListScreen extends StatefulWidget {
+  const EmergencyContactListScreen({Key? key}) : super(key: key);
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
 
   @override
   _EmergencyContactListScreenState createState() =>
@@ -19,11 +35,30 @@ class EmergencyContactListScreen extends StatefulWidget {
 
 class _EmergencyContactListScreenState
     extends State<EmergencyContactListScreen> {
+<<<<<<< HEAD
   Future<void> _pickContact() async {
     // The new package uses FlutterContacts.requestPermission()
     if (await FlutterContacts.requestPermission()) {
       try {
         // The new package uses FlutterContacts.openExternalPicker()
+=======
+  late final EmergencyContactRepository _repository;
+
+  @override
+  void initState() {
+    super.initState();
+    _repository = EmergencyContactRepositoryImpl(
+      EmergencyContactRemoteDataSourceImpl(
+        firestore: FirebaseFirestore.instance,
+        auth: FirebaseAuth.instance,
+      ),
+    );
+  }
+
+  Future<void> _pickContact() async {
+    if (await FlutterContacts.requestPermission()) {
+      try {
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
         final Contact? contact = await FlutterContacts.openExternalPick();
         if (contact != null) {
           final String name = contact.displayName;
@@ -31,6 +66,10 @@ class _EmergencyContactListScreenState
               contact.phones.isNotEmpty ? contact.phones.first.number : null;
 
           if (phone != null) {
+<<<<<<< HEAD
+=======
+            // Show a dialog to add relationship
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
             final relationship = await _showRelationshipDialog();
             if (relationship != null && relationship.isNotEmpty) {
               final newContact = EmergencyContact(
@@ -39,6 +78,7 @@ class _EmergencyContactListScreenState
                 phoneNumber: phone,
                 relationship: relationship,
               );
+<<<<<<< HEAD
               await widget.repository.addContact(newContact);
             }
           } else {
@@ -63,6 +103,27 @@ class _EmergencyContactListScreenState
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Contacts permission is required.')),
         );
+=======
+              await _repository.addContact(newContact);
+            }
+          } else {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('Selected contact does not have a phone number.'),
+              ),
+            );
+          }
+        }
+      } catch (e) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Failed to pick contact: $e')));
+      }
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Contacts permission is required.')),
+      );
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
     }
   }
 
@@ -114,7 +175,11 @@ class _EmergencyContactListScreenState
           ),
         ),
         child: StreamBuilder<List<EmergencyContact>>(
+<<<<<<< HEAD
           stream: widget.repository.getContacts(),
+=======
+          stream: _repository.getContacts(),
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
               return const Center(
@@ -147,6 +212,7 @@ class _EmergencyContactListScreenState
               ),
               itemCount: contacts.length,
               itemBuilder: (context, index) {
+<<<<<<< HEAD
                 final contact = contacts[index];
                 return DeletableCard(
                   itemKey: contact.id,
@@ -155,6 +221,11 @@ class _EmergencyContactListScreenState
                       'Are you sure you want to remove ${contact.name} from your emergency contacts?',
                   onDelete: () => widget.repository.deleteContact(contact.id),
                   child: EmergencyContactCard(contact: contact),
+=======
+                return EmergencyContactCard(
+                  contact: contacts[index],
+                  onDelete: () => _repository.deleteContact(contacts[index].id),
+>>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
                 );
               },
             );
