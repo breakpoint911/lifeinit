@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'dart:ui';
 import 'package:flutter/services.dart';
-<<<<<<< HEAD
 import 'package:personal_vault/features/shared_data/domain/repositories/shared_data_repository.dart';
 
 // Core
@@ -9,8 +8,6 @@ import '../../../dashboard/presentation/widgets/family_invite_card.dart';
 import '../../../debt/domain/repositories/debt_repository.dart';
 import '../../../debt/presentation/screens/debt_list_screen.dart';
 import '../../../family_group/domain/entities/family_member.dart';
-=======
->>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
 import '../../../land/domain/repositories/land_repositories.dart';
 import '../../../land/presentations/screens/land_list_screen.dart';
 import '../../../profile/presentation/profile_screen.dart';
@@ -40,15 +37,8 @@ import '../../../emergency_contacts/presentation/screens/emergency_contact_list_
 import '../../../emergency_contacts/domain/repositories/emergency_contact_repository.dart';
 import '../../../important_notes/presentation/screens/important_note_list_screen.dart';
 import '../../../important_notes/domain/repositories/important_note_repository.dart';
-<<<<<<< HEAD
 import '../../../family_group/presentation/screens/family_group_screen.dart';
 import '../../../family_group/domain/repositories/family_repository.dart';
-=======
-import '../../../dashboard/presentation/widgets/personalized_greeting.dart';
-import '../../../dashboard/presentation/widgets/upcoming_expiries_section.dart';
-import '../../../dashboard/presentation/widgets/summary_card.dart';
-import '../../../dashboard/domain/repositories/dashboard_repository.dart';
->>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
 
 class HomeScreen extends StatefulWidget {
   final AuthRepository authRepository;
@@ -63,12 +53,9 @@ class HomeScreen extends StatefulWidget {
   final EmergencyContactRepository emergencyContactRepository;
   final ImportantNoteRepository importantNoteRepository;
   final DashboardRepository dashboardRepository;
-<<<<<<< HEAD
   final FamilyRepository familyRepository;
   final DebtRepository debtRepository;
   final SharedDataRepository sharedDataRepository;
-=======
->>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
 
   const HomeScreen({
     Key? key,
@@ -84,12 +71,9 @@ class HomeScreen extends StatefulWidget {
     required this.emergencyContactRepository,
     required this.importantNoteRepository,
     required this.dashboardRepository,
-<<<<<<< HEAD
     required this.familyRepository,
     required this.debtRepository,
     required this.sharedDataRepository,
-=======
->>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
   }) : super(key: key);
 
   @override
@@ -98,13 +82,9 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final ScrollController _scrollController = ScrollController();
-<<<<<<< HEAD
   final TextEditingController _searchController = TextEditingController();
   double _scrollOffset = 0.0;
   String _searchQuery = '';
-=======
-  double _scrollOffset = 0.0;
->>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
 
   @override
   void initState() {
@@ -114,23 +94,17 @@ class _HomeScreenState extends State<HomeScreen> {
         _scrollOffset = _scrollController.offset;
       });
     });
-<<<<<<< HEAD
     _searchController.addListener(() {
       setState(() {
         _searchQuery = _searchController.text;
       });
     });
-=======
->>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
   }
 
   @override
   void dispose() {
     _scrollController.dispose();
-<<<<<<< HEAD
     _searchController.dispose();
-=======
->>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
     super.dispose();
   }
 
@@ -142,25 +116,25 @@ class _HomeScreenState extends State<HomeScreen> {
         icon: Icons.favorite_border,
         screen: HealthInsuranceScreen(
           repository: widget.healthInsuranceRepository,
-<<<<<<< HEAD
           profileRepository: widget.profileRepository,
-=======
->>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
         ),
       ),
       Category(
         name: 'Life Insurance',
         icon: Icons.shield_outlined,
         screen: LifeInsuranceScreen(repository: widget.lifeInsuranceRepository),
+        screen: LifeInsuranceScreen(repository: widget.lifeInsuranceRepository),
       ),
       Category(
         name: 'Vehicle Docs',
         icon: Icons.directions_car_outlined,
         screen: VehicleListScreen(repository: widget.vehicleRepository),
+        screen: VehicleListScreen(repository: widget.vehicleRepository),
       ),
       Category(
         name: 'Personal IDs',
         icon: Icons.badge_outlined,
+        screen: PersonalIdListScreen(repository: widget.personalIdRepository),
         screen: PersonalIdListScreen(repository: widget.personalIdRepository),
       ),
       Category(
@@ -169,21 +143,21 @@ class _HomeScreenState extends State<HomeScreen> {
         screen: MedicalRecordListScreen(
           repository: widget.medicalRecordRepository,
         ),
+        screen: MedicalRecordListScreen(
+          repository: widget.medicalRecordRepository,
+        ),
       ),
       Category(
         name: 'Emergency Contacts',
         icon: Icons.contact_phone_outlined,
-<<<<<<< HEAD
         screen: EmergencyContactListScreen(
           repository: widget.emergencyContactRepository,
         ),
-=======
-        screen: const EmergencyContactListScreen(),
->>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
       ),
       Category(
         name: 'Property',
         icon: Icons.home_work_outlined,
+        screen: PropertyListScreen(repository: widget.propertyRepository),
         screen: PropertyListScreen(repository: widget.propertyRepository),
       ),
       Category(
@@ -191,18 +165,19 @@ class _HomeScreenState extends State<HomeScreen> {
         icon: Icons.landscape_outlined,
         screen: LandListScreen(repository: widget.landRepository),
       ),
-<<<<<<< HEAD
       Category(
         name: 'Debts',
         icon: Icons.money_off_csred_outlined,
         screen: DebtListScreen(repository: widget.debtRepository),
       ),
-=======
->>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
+      Category(name: 'Investment', icon: Icons.trending_up, isUpcoming: true),
       Category(name: 'Investment', icon: Icons.trending_up, isUpcoming: true),
       Category(
         name: 'Important Notes',
         icon: Icons.note_alt_outlined,
+        screen: ImportantNoteListScreen(
+          repository: widget.importantNoteRepository,
+        ),
         screen: ImportantNoteListScreen(
           repository: widget.importantNoteRepository,
         ),
@@ -249,10 +224,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           builder:
                               (context) => ProfileScreen(
                                 profileRepository: widget.profileRepository,
-<<<<<<< HEAD
                                 familyRepository: widget.familyRepository,
-=======
->>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
                               ),
                         ),
                       ),
@@ -267,7 +239,6 @@ class _HomeScreenState extends State<HomeScreen> {
               padding: const EdgeInsets.all(16.0),
               sliver: SliverList(
                 delegate: SliverChildListDelegate([
-<<<<<<< HEAD
                   PersonalizedGreeting(),
                   const SizedBox(height: 16),
                   SummaryCard(repository: widget.dashboardRepository),
@@ -280,18 +251,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   const SizedBox(height: 16),
                   GlassmorphicSearchBar(controller: _searchController),
                   const SizedBox(height: 16),
-=======
-                  // Corrected: Pass the repository to the widget
-                  PersonalizedGreeting(repository: widget.profileRepository),
-                  const SizedBox(height: 24),
-                  SummaryCard(repository: widget.dashboardRepository),
-                  const SizedBox(height: 24),
-                  UpcomingExpiriesSection(
-                    repository: widget.dashboardRepository,
-                  ),
-                  const GlassmorphicSearchBar(),
-                  const SizedBox(height: 24),
->>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
                 ]),
               ),
             ),
@@ -304,19 +263,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   mainAxisSpacing: 16.0,
                   childAspectRatio: 1.2,
                 ),
-<<<<<<< HEAD
                 itemCount: filteredCategories.length,
                 itemBuilder: (context, index) {
                   return AnimatedGridItem(
                     index: index,
                     child: CategoryCard(category: filteredCategories[index]),
-=======
-                itemCount: categories.length,
-                itemBuilder: (context, index) {
-                  return AnimatedGridItem(
-                    index: index,
-                    child: CategoryCard(category: categories[index]),
->>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
                   );
                 },
               ),
@@ -334,18 +285,28 @@ class Category {
   final IconData icon;
   final Widget? screen;
   final bool isUpcoming;
+  final bool isUpcoming;
 
   Category({
     required this.name,
     required this.icon,
     this.screen,
     this.isUpcoming = false,
+    this.isUpcoming = false,
   });
 }
 
 class CategoryCard extends StatefulWidget {
+class CategoryCard extends StatefulWidget {
   final Category category;
   const CategoryCard({Key? key, required this.category}) : super(key: key);
+
+  @override
+  _CategoryCardState createState() => _CategoryCardState();
+}
+
+class _CategoryCardState extends State<CategoryCard> {
+  bool _isPressed = false;
 
   @override
   _CategoryCardState createState() => _CategoryCardState();
@@ -446,7 +407,6 @@ class _CategoryCardState extends State<CategoryCard> {
   }
 }
 
-<<<<<<< HEAD
 class SmartFamilyCard extends StatelessWidget {
   final FamilyRepository repository;
   const SmartFamilyCard({Key? key, required this.repository}) : super(key: key);
@@ -529,8 +489,6 @@ class SmartFamilyCard extends StatelessWidget {
   }
 }
 
-=======
->>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
 class AnimatedGridItem extends StatefulWidget {
   final int index;
   final Widget child;
@@ -584,13 +542,9 @@ class _AnimatedGridItemState extends State<AnimatedGridItem>
 }
 
 class GlassmorphicSearchBar extends StatelessWidget {
-<<<<<<< HEAD
   final TextEditingController controller;
   const GlassmorphicSearchBar({Key? key, required this.controller})
     : super(key: key);
-=======
-  const GlassmorphicSearchBar({Key? key}) : super(key: key);
->>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
 
   @override
   Widget build(BuildContext context) {
@@ -604,18 +558,11 @@ class GlassmorphicSearchBar extends StatelessWidget {
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: Colors.white.withOpacity(0.3)),
           ),
-<<<<<<< HEAD
           child: TextField(
             controller: controller,
             style: const TextStyle(color: Colors.white),
             decoration: const InputDecoration(
               hintText: 'Search categories...',
-=======
-          child: const TextField(
-            style: TextStyle(color: Colors.white),
-            decoration: InputDecoration(
-              hintText: 'Search your vault...',
->>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
               hintStyle: TextStyle(color: Colors.white70),
               prefixIcon: Icon(Icons.search, color: Colors.white),
               border: InputBorder.none,

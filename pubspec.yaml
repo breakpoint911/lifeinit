@@ -32,6 +32,7 @@ dependencies:
   firebase_auth: ^4.20.0
   google_fonts: ^6.2.1
   cloud_firestore: ^4.15.0
+  cloud_firestore: ^4.15.0
   intl: ^0.18.1
   file_picker: ^8.0.0
   firebase_storage: ^11.7.0
@@ -45,14 +46,11 @@ dependencies:
   google_sign_in: ^6.2.1
   sign_in_with_apple : ^7.0.0
   local_auth: ^2.2.0
-<<<<<<< HEAD
   shared_preferences: ^2.2.3
   rxdart: ^0.28.0
   introduction_screen: ^3.1.12
   provider: ^6.1.2
   in_app_purchase: ^3.2.0
-=======
->>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
   flutter:
     sdk: flutter
   flutter_launcher_icons: ^0.13.1

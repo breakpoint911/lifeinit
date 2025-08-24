@@ -13,11 +13,7 @@ class ProfileRepositoryImpl implements ProfileRepository {
   Future<void> createUserProfile(User user) async {
     final userProfileModel = UserProfileModel(
       uid: user.uid,
-<<<<<<< HEAD
       name: user.name ?? 'New User',
-=======
-      name: user.name ?? 'New User', // Provide a default name
->>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
       email: user.email ?? '',
       subscriptionTier: 'free',
     );
@@ -27,6 +23,11 @@ class ProfileRepositoryImpl implements ProfileRepository {
   @override
   Future<UserProfile?> getUserProfile(String uid) async {
     return await remoteDataSource.getUserProfile(uid);
+  }
+
+  @override
+  Stream<UserProfile?> watchUserProfile(String uid) {
+    return remoteDataSource.watchUserProfile(uid);
   }
 
   @override

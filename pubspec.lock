@@ -30,8 +30,10 @@ packages:
     description:
       name: async
       sha256: "758e6d74e971c3e5aceb4110bfd6698efc7f501675bcfe0c775459a8140750eb"
+      sha256: "758e6d74e971c3e5aceb4110bfd6698efc7f501675bcfe0c775459a8140750eb"
       url: "https://pub.dev"
     source: hosted
+    version: "2.13.0"
     version: "2.13.0"
   boolean_selector:
     dependency: transitive
@@ -150,8 +152,10 @@ packages:
     description:
       name: fake_async
       sha256: "5368f224a74523e8d2e7399ea1638b37aecfca824a3cc4dfdf77bf1fa905ac44"
+      sha256: "5368f224a74523e8d2e7399ea1638b37aecfca824a3cc4dfdf77bf1fa905ac44"
       url: "https://pub.dev"
     source: hosted
+    version: "1.3.3"
     version: "1.3.3"
   ffi:
     dependency: transitive
@@ -302,7 +306,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.1.9+2"
-<<<<<<< HEAD
   flutter_keyboard_visibility:
     dependency: transitive
     description:
@@ -359,8 +362,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.13.1"
-=======
->>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
   flutter_lints:
     dependency: "direct dev"
     description:
@@ -401,6 +402,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.0.28"
+  flutter_staggered_animations:
+    dependency: "direct main"
+    description:
+      name: flutter_staggered_animations
+      sha256: "81d3c816c9bb0dca9e8a5d5454610e21ffb068aedb2bde49d2f8d04f75538351"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.1.1"
   flutter_staggered_animations:
     dependency: "direct main"
     description:
@@ -451,33 +460,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "6.2.1"
-<<<<<<< HEAD
-=======
-  google_identity_services_web:
-    dependency: transitive
-    description:
-      name: google_identity_services_web
-      sha256: "5d187c46dc59e02646e10fe82665fc3884a9b71bc1c90c2b8b749316d33ee454"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.3.3+1"
-  google_sign_in:
-    dependency: "direct main"
-    description:
-      name: google_sign_in
-      sha256: d0a2c3bcb06e607bb11e4daca48bd4b6120f0bbc4015ccebbe757d24ea60ed2a
-      url: "https://pub.dev"
-    source: hosted
-    version: "6.3.0"
-  google_sign_in_android:
-    dependency: transitive
-    description:
-      name: google_sign_in_android
-      sha256: d5e23c56a4b84b6427552f1cf3f98f716db3b1d1a647f16b96dbb5b93afa2805
-      url: "https://pub.dev"
-    source: hosted
-    version: "6.2.1"
->>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
   google_sign_in_ios:
     dependency: transitive
     description:
@@ -651,8 +633,10 @@ packages:
     description:
       name: leak_tracker
       sha256: "6bb818ecbdffe216e81182c2f0714a2e62b593f4a4f13098713ff1685dfb6ab0"
+      sha256: "6bb818ecbdffe216e81182c2f0714a2e62b593f4a4f13098713ff1685dfb6ab0"
       url: "https://pub.dev"
     source: hosted
+    version: "10.0.9"
     version: "10.0.9"
   leak_tracker_flutter_testing:
     dependency: transitive
@@ -678,6 +662,46 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "5.1.1"
+  local_auth:
+    dependency: "direct main"
+    description:
+      name: local_auth
+      sha256: "434d854cf478f17f12ab29a76a02b3067f86a63a6d6c4eb8fbfdcfe4879c1b7b"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.3.0"
+  local_auth_android:
+    dependency: transitive
+    description:
+      name: local_auth_android
+      sha256: "82b2bdeee2199a510d3b7716121e96a6609da86693bb0863edd8566355406b79"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.50"
+  local_auth_darwin:
+    dependency: transitive
+    description:
+      name: local_auth_darwin
+      sha256: "25163ce60a5a6c468cf7a0e3dc8a165f824cabc2aa9e39a5e9fc5c2311b7686f"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.5.0"
+  local_auth_platform_interface:
+    dependency: transitive
+    description:
+      name: local_auth_platform_interface
+      sha256: "1b842ff177a7068442eae093b64abe3592f816afd2a533c0ebcdbe40f9d2075a"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.10"
+  local_auth_windows:
+    dependency: transitive
+    description:
+      name: local_auth_windows
+      sha256: bc4e66a29b0fdf751aafbec923b5bed7ad6ed3614875d8151afe2578520b2ab5
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.11"
   local_auth:
     dependency: "direct main"
     description:
@@ -886,7 +910,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.1.8"
-<<<<<<< HEAD
   posix:
     dependency: transitive
     description:
@@ -903,8 +926,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "6.1.5"
-=======
->>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
   rxdart:
     dependency: "direct main"
     description:
@@ -929,7 +950,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.0.0"
-<<<<<<< HEAD
   shared_preferences:
     dependency: "direct main"
     description:
@@ -986,8 +1006,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.4.1"
-=======
->>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
   sign_in_with_apple:
     dependency: "direct main"
     description:
@@ -1174,8 +1192,10 @@ packages:
     description:
       name: vm_service
       sha256: ddfa8d30d89985b96407efce8acbdd124701f96741f2d981ca860662f1c0dc02
+      sha256: ddfa8d30d89985b96407efce8acbdd124701f96741f2d981ca860662f1c0dc02
       url: "https://pub.dev"
     source: hosted
+    version: "15.0.0"
     version: "15.0.0"
   web:
     dependency: transitive

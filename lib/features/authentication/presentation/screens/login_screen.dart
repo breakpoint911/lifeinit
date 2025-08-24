@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
+import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../../../profile/domain/repositories/profile_repository.dart';
 import '../../../family_group/domain/repositories/family_repository.dart';
@@ -31,9 +32,13 @@ class _LoginScreenState extends State<LoginScreen> {
   bool isLogin = true;
   bool _isLoading = false;
   bool _passwordVisible = false;
+  bool _isLoading = false;
+  bool _passwordVisible = false;
 
   void _submitForm() async {
     if (_formKey.currentState!.validate()) {
+      setState(() => _isLoading = true);
+      error = '';
       setState(() => _isLoading = true);
       error = '';
 
@@ -65,6 +70,7 @@ class _LoginScreenState extends State<LoginScreen> {
         }
       } catch (e) {
         if (mounted) setState(() => error = e.toString());
+        if (mounted) setState(() => error = e.toString());
       } finally {
         if (mounted) setState(() => _isLoading = false);
       }
@@ -77,7 +83,6 @@ class _LoginScreenState extends State<LoginScreen> {
     try {
       final user = await signInMethod;
       if (user != null) {
-<<<<<<< HEAD
         final profile = await widget.profileRepository.getUserProfile(user.uid);
         if (profile == null) {
           // This is a first-time social sign-in
@@ -88,13 +93,6 @@ class _LoginScreenState extends State<LoginScreen> {
             userName:
                 user.name ?? 'New User', // Use display name from Google/Apple
           );
-=======
-        // Check if a profile already exists for this user
-        final profile = await widget.profileRepository.getUserProfile(user.uid);
-        if (profile == null) {
-          // If no profile exists, create one
-          await widget.profileRepository.createUserProfile(user);
->>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
         }
       } else if (mounted) {
         setState(() => error = 'Could not sign in with the selected provider.');
@@ -294,24 +292,6 @@ class _LoginScreenState extends State<LoginScreen> {
                             foregroundColor: Colors.black,
                           ),
                         ),
-<<<<<<< HEAD
-=======
-                        const SizedBox(height: 12.0),
-                        ElevatedButton.icon(
-                          icon: const Icon(Icons.apple, size: 24),
-                          label: const Text('Sign in with Apple'),
-                          onPressed:
-                              _isLoading
-                                  ? null
-                                  : () => _socialSignIn(
-                                    widget.authRepository.signInWithApple(),
-                                  ),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.black,
-                            foregroundColor: Colors.white,
-                          ),
-                        ),
->>>>>>> a721da8e315f3d35457bc664b2df3c4d417bee13
                         const SizedBox(height: 16.0),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
